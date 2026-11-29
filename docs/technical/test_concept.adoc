@@ -1,13 +1,13 @@
 include::../_includes/default-attributes.inc.adoc[]
 include::../_includes/names.inc.adoc[]
-    
+
 = Testkonzept: {project-name}
 {all-names}
 {localdatetime}
 
 == Teststrategie
 
-Unsere Teststrategie basiert auf der Entscheidung, dass wir die Qualität der wichtigsten Komponenten der Anwendung sicherstellen wollen. Deswegen liegt der Fokus auf Unit-Tests, die die Geschäftslogik isoliert prüfen. Allerdings werden wir auch Integrationstests für kritische Schnittstellen und Datenbankzugriffe eingesetzen.
+Unsere Teststrategie basiert auf der Entscheidung, dass wir die Qualität der wichtigsten Komponenten der Anwendung sicherstellen wollen. Deswegen liegt der Fokus auf Unit-Tests, die die Geschäftslogik isoliert prüfen. Allerdings werden wir auch Integrationstests für kritische Schnittstellen und Datenbankzugriffe einsetzen.
 
 == Teststufen
 
@@ -32,7 +32,8 @@ Unit-Tests prüfen einzelne Klassen oder Funktionen isoliert voneinander.
 | vi.mock(Vitest)
 
 | Abdeckungsziel
-| Mindestens 70 % Zeilenabdeckung auf der zentralen Geschäftslogik
+| Mindestens 70 % Zeilenabdeckung auf der zentralen Geschäftslogik +
+Grund: Projektscope nicht allzu hoch, Geschäftslogik ist nicht sicherheitskritisch, aber alle (geschäftskritischen) Funktionen sind abgedeckt.
 
 | Ausführung
 | Lokal während der Entwicklung und automatisiert über GitHub Actions bei jedem Push in das Repository
@@ -59,35 +60,10 @@ Integrationstests prüfen das Zusammenspiel mehrerer Komponenten, z. B. Service 
 | lokaler Supabase Docker-Container mit Testdaten, die vor jedem Testlauf zurückgesetzt werden
 
 | Ausführung
-| Optional Lokal und automatisiert über GitHub Actions bei jedem Push in das Repository
-|===
-
-=== Optional: End-to-End-Tests (E2E)
-NOTE: Noch nicht Bearbeitet -> Besprechen
-
-E2E-Tests simulieren echte Nutzerinteraktionen durch die gesamte Anwendung.
-
-//E2E-Tests sind optional und sollten erst betrachtet werden, wenn alle anderen Testarten ausreichend berücksichtigt wurden.
-
-[cols="1,3", options="header"]
-|===
-| Aspekt | Beschreibung
-
-| Ziel
-| Sicherstellung der wichtigsten Interaktionen aus Endnutzerperspektive
-
-| Umfang
-| [z. B. Login, Kernfunktion A, Kernfunktion B — nur kritische Pfade]
-
-| Werkzeug
-| [z. B. Cypress, Playwright, Selenium]
-
-| Ausführung
-| [z. B. manuell vor jedem Release; oder automatisch auf Staging-Umgebung]
+| Automatisiert über GitHub Actions bei jedem Push auf den `default`-Branch (`main`), optional lokal
 |===
 
 === Manuelle Tests
-NOTE: Noch nicht Bearbeitet -> Besprechen
 
 Hier werden alle Tests aufgeführt, die nicht automatisiert werden können.
 
@@ -99,17 +75,16 @@ Hier werden alle Tests aufgeführt, die nicht automatisiert werden können.
 | Überprüfung von Usability, visueller Korrektheit und explorativem Testen
 
 | Umfang
-| [z. B. UI-Design, Responsivität, neue Features vor dem Sprint Review]
+| UI-Design, Responsivität, 15-Sekunden-Test (z.B.: Kann der Nutzer innerhalb von 15 s seinen Daily Check-in durchführen?)
 
 | Vorgehen
-| [z. B. Exploratives Testen durch Teammitglied, das das Feature nicht implementiert hat]
+| Exploratives Testen durch Teammitglied, das das Feature nicht implementiert hat
 
 | Dokumentation
-| [z. B. Testergebnisse als Kommentar in GitIssue]
+| Offene Fragen/Verbesserungsvorschläge in User Story bzw. separates Issue, sonst als Kommentar zum Feature-Issue
 |===
 
 == Nicht getestet
-NOTE: Noch nicht Bearbeitet -> Besprechen
 
 Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und warum. Das verhindert Missverständnisse und zeigt, dass die Entscheidung bewusst getroffen wurde.
 
@@ -117,14 +92,11 @@ Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und
 |===
 | Bereich | Begründung
 
-| [z. B. Infrastruktur-Code (Docker, CI-Konfiguration)]
-| [z. B. Zu aufwändig für den Projektumfang; wird durch manuelle Überprüfung abgedeckt]
+| CI-Konfiguration (GitHub Actions)
+| Wird durch manuelle Überprüfung abgedeckt
 
-| [z. B. Drittanbieter-Bibliotheken]
-| [z. B. Vertrauen in externe Qualitätssicherung der Bibliothek]
-
-| [Weiterer Bereich]
-| [Begründung]
+| Supabase-API-Zugriffe
+| Vertrauen in externe Qualitätssicherung der Supabase-API
 |===
 
 == Werkzeuge & Frameworks
@@ -134,7 +106,7 @@ Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und
 | Werkzeug | Zweck | Dokumentation
 
 | Vitest
-| Unit- und Integrationstests (Front- und Backend)
+| Unit- und Integrationstests (Front- und Backend), Messung der Testabdeckung
 | https://vitest.dev/
 
 | jsdom
@@ -148,14 +120,6 @@ Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und
 | Docker
 | Lokale Testumgebung für Datenbankintegrationstests
 | https://www.docker.com/
-
-| [z. B. Cypress]
-| End-to-End-Tests im Browser
-| https://www.cypress.io/
-
-| [z. B. JaCoCo]
-| Messung der Testabdeckung
-| https://www.jacoco.org/
 |===
 
 == Testabdeckung
@@ -171,22 +135,20 @@ _Definiert die angestrebten Mindestwerte für die Testabdeckung._
 | Fokus auf Geschäftslogik (höchste Priorität)
 
 | Persistenz-Schicht
-| ≥ 50 %
+| ≥ 60 %
 | Grundlegende CRUD-Operationen und Datenbankzugriffe durch Integrationstests abgedeckt
 
 | Controller / API
 | ≥ 60 %
-| Zentrale API-Funktionen, sowie Fehlerbehandlung überprüft
+| Zentrale API-Funktionen (Korrektheit der API-Calls) - v.a. HTTP-Methoden, sowie Fehlerbehandlung (Statuscodes) überprüft
 
 | Frontend-Komponenten
-| ≥ 50 %
-| Fokus auf wichtigste React-Komponenten und deren Interaktionen
+| ≥ 10 %
+| Fokus auf wichtigste React-Komponenten und deren Interaktionen +
+Grund: API-/Persistenz-Zugriffe haben höheres Risiko -> relevanter; Funktionalität des Frontends wird implizit durch manuelle UI-/UX-Tests überprüft
 |===
 
-NOTE: Abdeckung ist kein Selbstzweck. 80 % sinnlose Tests sind schlechter als 60 % gut durchdachte Tests. Qualität der Tests ist wichtiger als der Prozentwert.
-
 == Integration in den Entwicklungsprozess
-NOTE: Noch nicht Bearbeitet -> Besprechen
 
 === Ausführung der Tests
 ==== Lokale Entwicklung
@@ -197,27 +159,28 @@ npx vitest run
 oder
 npm run test:unit
 
-# Alle Integrationstests ausführen (nur wenn lokaler Supabase Docker-Container läuft)
+# Alle Integrationstests ausführen (nur wenn lokaler Supabase Docker-Container läuft - siehe src\tests\README.md)
 npm run test:integration
 
 # Testabdeckung prüfen
-[z. B.  pytest --cov]
+# z.B. npm i -D @vitest/coverage-v8
 ----
 
 ==== CI-Pipeline
 
-Tests werden automatisch bei jedem Push im Repository ausgeführt. Je nach Testart können unterschiedliche Trigger und Umgebungen sinnvoll sein. Die Konfiguration der CI-Pipeline sollte sicherstellen, dass alle Tests zuverlässig und schnell ausgeführt werden.
+Unit-Tests werden bei Push und Pull Requests ins Repository automatisch durch GitHub Actions ausgeführt. Integrationstests werden bei Pull Requests (und dementsprechend beim Mergen auf `main`) ebenfalls automatisiert durch GitHub Actions ausgeführt.
 
 === Definition of Done
 
-//Bitte anpassen und nur das aufnehmen, was tatsächlich auch durchgeführt wird.
 Folgende Testkriterien sind Teil unserer Definition of Done:
 
-* [ ] Alle bestehenden Tests sind grün
-* [ ] Neue Funktionalität ist durch Unit-Tests abgedeckt
-* [ ] Die Mindest-Testabdeckung wird nicht unterschritten
-* [ ] Manuelle Tests für neue Features wurden durchgeführt
-* [ ] Keine bekannten kritischen Fehler sind offen
+// tag::dod-testing[]
+** [ ] Alle bestehenden Tests sind grün
+** [ ] Neue Funktionalität ist durch Unit-Tests abgedeckt
+** [ ] Die Mindest-Testabdeckung wird nicht unterschritten
+** [ ] Manuelle Tests für neue Features wurden durchgeführt
+** [ ] Keine bekannten kritischen Fehler sind offen
+// end::dod-testing[]
 
 == Fehlerbehandlung & Bugtracking
 
@@ -232,7 +195,7 @@ Folgende Testkriterien sind Teil unserer Definition of Done:
 | kritische Bugs (Bugs die, die Kernfunktionen beeinträchtigen oder Nutzerdaten beinhalten) werden sofort im laufenden Sprint behoben; andere ins Backlog
 
 | Reproduzierbarkeit
-| Jeder Bug-Report enthält Schritte zur Reproduktion, erwartetes und tatsächliches Verhalten und Beschreibung (In welchem Branch)
+| Jeder Bug-Report enthält Schritte zur Reproduktion, erwartetes und tatsächliches Verhalten und Beschreibung (in welchem Branch)
 |===
 
 _Dieses Testkonzept wird bei Bedarf aktualisiert — insbesondere wenn neue Testarten eingeführt,

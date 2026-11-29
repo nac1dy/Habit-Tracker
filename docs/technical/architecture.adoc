@@ -246,7 +246,7 @@ Recht auf Löschung muss implementierbar sein; Nutzer-Einträge mit sensiblen Da
 | ADR-006
 
 | Anwendung auf unterschiedlichen Betriebssystemen nutzbar.
-| Plattformungebundene WebApp, optimiert für Desktop, Tablet und Smartphone
+| Plattformungebundene Web-App, optimiert für Desktop, Tablet und Smartphone
 | ADR-005
 
 | Offline-Nutzung
@@ -355,7 +355,7 @@ a|
 | Nutzung von Vercel aufgrund des simplen Deployments, der kostenlosen Nutzung und Kompatibilität zu Supabase
 
 | Alternativen
-| HTW Server, Netlify für Static Sites und Single Page Applications, AWS Amplify
+| HTW-Server, Netlify für Static Sites und Single Page Applications, AWS Amplify
 
 | Konsequenzen
 a|
@@ -488,9 +488,35 @@ a|
 
 | Konsequenzen
 a|
-* (+) Nutzer erhält Benachrichtungen und wird an dringendes Erinnert.
+* (+) Nutzer erhält Benachrichtungen und wird an Dringendes erinnert.
 * (+) Unterstützt die Motivation des Nutzers.
-* (-) Nutzer könnten durch die Benachrichtigungen schnell genervt sein.
+* (-) Nutzer können Benachrichtigungen ggf. als störend empfinden-
+|===
+
+=== ADR-010: Vitest als Testframework
+
+[cols="1,3"]
+|===
+| Status
+| Akzeptiert
+
+| Datum
+| 23-11-2026
+
+| Kontext
+| Habito braucht isolierte Unit-Tests für die zentrale Geschäftslogik und Integrationstests für kritische Schnittstellen. Das Testframework soll zum Next.js- und TypeScript-Stack passen und sich lokal sowie in GitHub Actions ausführen lassen.
+
+| Entscheidung
+| Wir verwenden Vitest als gemeinsames Framework für Unit- und Integrationstests.
+
+| Alternativen
+| https://nextjs.org/docs/app/guides/testing/jest[Jest] wäre eine mögliche Alternative. Welche Alternativen das Team verglichen hat, geht aus dem Issue nicht hervor.
+
+| Konsequenzen
+a|
+* (+) Unit- und Integrationstests nutzen dasselbe Framework und dieselbe Test-API.
+* (+) Mit `vi.mock` lassen sich Modulabhängigkeiten für isolierte Unit-Tests ersetzen.
+* (-) Die Entwicklungsabhängigkeit, die Testkonfiguration und die Einbindung in GitHub Actions müssen eingerichtet und gepflegt werden.
 |===
 
 == Risiken & technische Schulden
@@ -543,16 +569,16 @@ a|
 |===
 | Beschreibung | Begründung für Kompromiss | Backlog-Eintrag
 
+| Supabase als zentraler Service im Backend
+| Projektscope: Supabase verbindet Verfügbarkeit aller nötigen & nützlichen Features; Entwicklungsdauer des Projekts ist überschaubar -> daher (große) Abhängigkeit eines zentralen Services in Ordnung
+|
+
 | PWA führt aktuell kein Caching durch
 | Initialer Fokus auf Kernfunktionalität; Caching-Strategie für Offline-Nutzung geplant für spätere Iteration
 | Issue # 101
 
 | Aktuell keine Datenschutzbestimmungen
 | MVP-Fokus; bis jetzt sind keine Nutzerdaten gespeichert (angelegte Habits sind zurzeit nicht nutzergebunden)
-| TBD/WIP
-
-| Aktuell keine Supabase Auth
-| MVP-Fokus; Authentifizierung über Supabase geplant für spätere Iteration
 | TBD/WIP
 
 |===
