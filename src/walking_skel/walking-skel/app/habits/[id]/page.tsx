@@ -173,7 +173,7 @@ export default function HabitDetail({ params }: DetailPageProps) {
           <div className="mb-5">
             <p className="mb-1 text-xs text-[var(--text-2)]">Tracking method</p>
             <p className="text-base font-semibold text-[var(--text)]">
-              {TRACKING_METHOD_LABELS[habit.tracking_method]}
+              {TRACKING_METHOD_LABELS[habit.tracking_method] ?? habit.tracking_method}
             </p>
           </div>
 
