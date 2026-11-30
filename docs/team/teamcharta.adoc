@@ -52,7 +52,7 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 | Scrum Master / Prod Owner / Tech Lead
 
 | Weekly Check-In
-| Dienstag nach SE1
+| Montag vor SE II
 | 30min
 | Scrum Master
 
@@ -82,7 +82,7 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 | allgemeine Uni-Arbeitszeiten
 
 | Abgabefrist von Aufgaben
-| Sonntag 23:59 Uhr, Absprachen möglich
+| Samstag 23:59 Uhr, Absprachen möglich
 
 | Videokonferenz-Tool
 | Discord
