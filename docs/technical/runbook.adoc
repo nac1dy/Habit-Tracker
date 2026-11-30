@@ -1,0 +1,160 @@
+include::../_includes/default-attributes.inc.adoc[]
+include::../_includes/names.inc.adoc[]
+
+= Runbook: {project-name}
+
+// Vorlage für das Runbook Ihres Releases (SE2, Sprint 6).
+// Ablage in Ihrem Repository: docs/technical/runbook.adoc
+//
+// Zielgruppe: Personen, die Ihr Release betreiben und Ihr Projekt nicht kennen.
+// Für die Bewertung starten wir Ihr Produkt ausschließlich nach diesem Runbook.
+// Was hier nicht steht, setzen wir nicht voraus.
+//
+// Knapp und ausführbar: Befehle statt Erklärtext; Allgemeines (z. B. Docker installieren) nur verlinken.
+// Entwicklungsumgebung, Build, Pipeline und das Erstellen von Releases gehören in deployment.adoc,
+// nicht hierher. Jede Information steht nur an einer Stelle.
+// Prüfen Sie das Runbook auf einem Rechner, auf dem Ihr Projekt noch nie gelaufen ist.
+// Diese Kommentare können Sie löschen.
+
+Version:: <z. B. 1.0.0>
+Image:: `ghcr.io/<org>/<repo>:<version>`
+Release Notes:: <Link zum GitHub Release>
+
+== 1. Start
+
+=== Voraussetzungen
+
+// Was muss auf dem Rechner vorhanden sein? Versionen nennen, Installation nur verlinken.
+
+* Docker mit Docker Compose, getestet mit Version …
+* …
+
+=== Komponenten
+
+// Welche Container laufen, und wozu? Ports und Volumes nennen.
+
+[cols="1,2,1,1", options="header"]
+|===
+| Container | Aufgabe | Port | Volume
+
+| app
+| <Produktname>
+|
+|
+
+| db
+| Datenbank
+|
+|
+
+| uptime-kuma
+| Überwachung
+|
+|
+|===
+
+=== Konfiguration
+
+// Die einzige Liste der Umgebungsvariablen. Werte für Secrets nie hier oder im Repository eintragen;
+// auf die Beispieldatei ohne echte Werte verweisen.
+
+[cols="1,2,1", options="header"]
+|===
+| Variable | Bedeutung | Pflicht
+
+|
+|
+|
+|===
+
+Beispieldatei: `<z. B. .env.example>`; kopieren nach `.env` und Werte eintragen.
+
+=== Starten
+
+// Die Compose-Datei verweist mit image: auf das Image in der GHCR, nicht mit build: auf den Quellcode.
+
+[source,bash]
+----
+docker compose pull
+docker compose up -d
+----
+
+=== Zugang
+
+// Wie erreicht man das Produkt? Adresse, Demo-Zugang, vorhandene Startdaten.
+
+* Adresse: …
+* Demo-Zugang: …
+
+== 2. Funktionsfähigkeit prüfen
+
+// Woran erkennt man, dass das System funktioniert? Health-Endpunkt mit erwarteter Antwort,
+// Überwachung in Uptime Kuma, ggf. ein kurzer Smoke Test aus Sicht der Nutzenden.
+
+[source,bash]
+----
+curl -i <Adresse>/health
+----
+
+Erwartete Antwort: …
+
+Uptime Kuma: Adresse …, überwachte Dienste …
+
+== 3. Logs
+
+// Wo findet man die Logs, und was prüft man zuerst?
+
+[source,bash]
+----
+docker compose logs app
+----
+
+Zuerst prüfen: …
+
+== 4. Störungsszenarien
+
+// Mindestens ein realistisches Störungsszenario, das Ihr Team ausprobiert hat; ein zweites ist optional.
+// Wählen Sie eine Störung, die bei Ihrem System tatsächlich auftreten kann, z. B. Datenbank nicht
+// erreichbar, fehlende oder falsche Umgebungsvariable, Daten nach dem Neuerzeugen eines Containers verloren.
+
+=== Szenario 1: <Kurzbezeichnung>
+
+[cols="1,3", options="header"]
+|===
+| Schritt | Beschreibung
+
+| Symptom
+| Was sehen Nutzende oder die Überwachung?
+
+| Wahrscheinliche Ursache
+|
+
+| Bestätigung
+| Mit welchen Befehlen, Health-Antworten oder Log-Einträgen bestätigt man die Ursache?
+
+| Wiederherstellung
+| Welche Schritte beheben die Störung, und woran erkennt man, dass das System wieder funktioniert?
+|===
+
+Ausprobiert am: … (Beleg, z. B. Issue oder Protokoll der Störungsübung)
+
+== 5. Rollback und Wiederherstellung
+
+// Wie kehrt man zur letzten funktionsfähigen Version zurück? Was geschieht dabei mit den Daten?
+// Bei der ersten Version: wie man den Ausgangszustand wiederherstellt.
+
+[source,bash]
+----
+# Beispiel: Image-Version in der Compose-Datei oder in .env auf die vorherige Version setzen
+docker compose pull
+docker compose up -d
+----
+
+Daten: …
+
+== 6. Bekannte Einschränkungen
+
+// Einschränkungen im Betrieb und bewusst akzeptierte Risiken; Verweis auf die Release Notes genügt,
+// wenn sie dort stehen.
+
+* …
