@@ -5,3 +5,5 @@
 *~
 .vscode
 src/walking_skel/walking-skel/env.local
+
+node_modules/*
