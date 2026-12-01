@@ -100,9 +100,21 @@ grant execute on function public.clear_login_attempts(text) to authenticated;
 
 Geprüft mit dem Publishable Key (ohne Login): Tabelle lesen → 401, `is_login_blocked` → 200, `clear_login_attempts` → 401.
 
-### Code (`authService.ts` → `signIn()`)
+### Code
 
-Folgt.
+**`actions.ts` → `getClientIp()`** liest die IP aus dem Header `x-forwarded-for` (erster Eintrag, die weiteren sind Proxys), sonst `x-real-ip`, sonst `unknown`. Das Lesen von Headern gehört zu HTTP und bleibt deshalb in der Server Action. `authService.ts` bekommt die IP nur als Parameter.
+
+**`authService.ts` → `signIn(email, password, ip)`:**
+
+1. `is_login_blocked` fragen. Ist die Kombination gesperrt, sofort abbrechen mit „Too many failed attempts. Please try again later.“, **ohne** Supabase Auth zu fragen, also auch mit richtigem Passwort.
+2. `signInWithPassword()` wie bisher.
+3. Bei `invalid_credentials` → `record_failed_login`. Andere Fehler zählen nicht, z. B. `email_not_confirmed`: Da war das Passwort richtig.
+4. Bei Erfolg → `clear_login_attempts`. Erst jetzt ist der Client eingeloggt, und die Datenbank erlaubt das Löschen nur für die eigene E-Mail.
+
+| Fall | Verhalten | Begründung |
+|---|---|---|
+| Sperrprüfung schlägt fehl (z. B. Datenbank nicht erreichbar) | Login wird abgelehnt | **Fail Closed:** Ein kaputter Schutz darf nicht zu unbegrenztem Raten führen |
+| Speichern oder Zurücksetzen schlägt fehl | Nur Log-Ausgabe, Login-Ergebnis bleibt | Der Nutzer soll nicht wegen eines Zählers scheitern, obwohl sein Passwort richtig ist |
 
 ## Grenzen
 
