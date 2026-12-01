@@ -13,6 +13,7 @@ import {
 } from '@/app/lib/types';
 import { CATEGORY_COLOR } from '@/app/lib/categoryColors';
 import { BottomNav } from '@/app/components/BottomNav';
+import { editHabit } from '@/app/backend/utils/habitservice';
 
 const DAYS: DayOfWeek[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const DAY_LABELS: Record<DayOfWeek, string> = {
@@ -58,16 +59,8 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
     setSaving(true);
     setSaveError(null);
     try {
-      const res = await fetch(`/api/habits/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: habit.title,
-          category: habit.category,
-          frequenz: habit.frequenz,
-          tracking_method: habit.tracking_method,
-        }),
-      });
+
+      const res = await editHabit(id, habit.title, habit.category, habit.frequenz, habit.tracking_method)
       if (!res.ok) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error || 'Failed to save habit');

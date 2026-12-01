@@ -87,17 +87,8 @@ export function HabitForm({onClose , onCreated,}: { onClose: () => void; onCreat
       return;
     }
     setLoading(true);
-    try { // TODO refactor
-      /*
-      const res = await fetch('/api/habits', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // FEATURE ENTRY POINT: also send `color`, `icon`, and all categories
-        // once backend schema is extended.
-        body: JSON.stringify({ title, category: categories[0], frequenz, tracking_method }),
-      });
-      */
-      const res = await createHabit(title, categories[0], frequenz)
+    try { 
+      const res = await createHabit(title, categories[0], frequenz, tracking_method)
       if (!res.ok) throw new Error('Failed to create habit');
       await onCreated?.();
       onClose();

@@ -116,14 +116,7 @@ export default function Home() {
 
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
-    try{ // TODO refactor
-      /*
-      const res = await fetch('/api/check', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ habitID: habitid, date: today, done: newDoneState }),
-      });
-      */
+    try{ 
       const res = await checkHabit(habitid, today, newDoneState)
 
       if (res.status === 401) {
