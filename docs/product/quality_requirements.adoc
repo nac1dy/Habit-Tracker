@@ -28,7 +28,7 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 
 | NFR-03
 | Das Onboarding muss zügig abschließbar sein, damit Nutzer schnell loslegen können.
-| Anmeldung, Onboarding-Fragen und erstes Habit anlegen sind in unter 2 Minuten abschließbar.
+| Anmeldung, Onboarding-Fragen und das Anlegen des ersten Habits sind in unter 2 Minuten abschließbar.
 |===
 
 == Kompatibilität
@@ -73,7 +73,7 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 
 | NFR-09
 | Das System muss Passwörter so speichern, dass sie bei unbefugtem Zugriff auf die Datenbank nicht im Klartext kompromittiert werden können.
-| Stichprobenprüfung der Datenbank zeigt ausschließlich gehashte, keine Klartext-Passwörter.
+| Nachweis über Supabase Auth
 
 | NFR-10
 | Das System muss alle Datenübertragungen zwischen Client und Server vor Abhören und Manipulation schützen.
@@ -82,7 +82,7 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 
 == Datenschutz
 
-NOTE: Detaillierte rechtliche Anforderungen sind in link:DSGVO_requirements.adoc[DSGVO_requirements.adoc] dokumentiert. Dieser Abschnitt nennt nur die daraus resultierenden, prüfbaren Qualitätsanforderungen — ohne sie zu duplizieren.
+NOTE: Detaillierte rechtliche Anforderungen sind in link:DSGVO_requirements.adoc[DSGVO_requirements.adoc] dokumentiert. Dieser Abschnitt nennt nur die daraus resultierenden, prüfbaren Qualitätsanforderungen.
 
 [cols="1,3,2", options="header"]
 |===

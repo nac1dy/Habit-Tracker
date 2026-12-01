@@ -2,8 +2,6 @@
 
 Die Dokumentation in diesem Repository enthält grundlegende und systemweite bzw. projektweite Festlegungen. Angaben, die sich auf konkrete Funktionen und Aufgaben beziehen, werden im Product Backlog bzw. Sprint Backlog verwaltet.
 
-Die Dokumentation folgt dem https://docs-as-co.de/[*Docs-as-Code*]-Ansatz, in dem leichtgewichtige Markdown-Dokumente in einem Repository genauso behandelt werden wie Code.
-
 Die Dokumentation in diesem Repository ist wie folgt aufgebaut:
 
 == Produkt

@@ -399,15 +399,15 @@ NOTE: {to-be-implemented-se2-note}
   (z. B. `HabitNotFoundException`)
 
 | HTTP-Fehlercodes
-| lt. offiziellem Web-Standard: 400 für Validierungsfehler; 404 für nicht gefundene Ressourcen;
-  409 für Konflikte; 500 nur für unerwartete Systemfehler; ...
+| lt. offiziellem Web-Standard: `400` für Validierungsfehler; `404` für nicht gefundene Ressourcen;
+  `409` für Konflikte; `500` nur für unerwartete Systemfehler; ...
 
 | Fehlermeldungen
 | Immer strukturiert zurückgeben:
   `{ "fehler": "...", "details": "..." }` — kein Stack Trace an den Client
 
 | Logging
-| Fachliche Fehler als WARN; unerwartete Fehler als ERROR;
+| Fachliche Fehler als ``WARN``; unerwartete Fehler als ``ERROR``;
   keine personenbezogenen Daten in Log-Ausgaben (DSGVO)
 |===
 
@@ -421,7 +421,7 @@ NOTE: {to-be-implemented-se2-note}
 | Ressourcenorientiert im Plural: `/habits`, `/stats`, `/settings`
 
 | HTTP-Methoden
-| GET = lesen; POST = erstellen; DELETE = löschen
+| `GET` = lesen; `POST` = erstellen; `DELETE` = löschen
 
 | Antwortformat
 | JSON in allen Fällen; Datumsformat ISO 8601: `2026-01-01T09:00:00Z`
