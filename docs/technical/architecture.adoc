@@ -154,32 +154,32 @@ Rel(backend, database, "Liest und schreibt Daten in", "SQL Protocol")
 
 | Frontend
 | Next.js, TailwindCSS, React
-| Modern, gut dokumentiert, einfaches Routing und gute Kompatibilität zu Backend und Deployment
+| Modern, gut dokumentiert, einfaches Routing und gute Kompatibilität zu Backend und Deployment,
 | ADR-001
 
 | Backend
 | Supabase Auth, REST API
-| Supabase ist ein Moderner Backend-as-a-Service, welcher Authentifizierung und Datenbankmanagement vereint und PostgreSQL also Datenbank nutzt
+| Supabase ist ein moderner Backend-as-a-Service, welcher Authentifizierung und Datenbankmanagement vereint und PostgreSQL also Datenbank nutzt.
 | ADR-002
 
 | Datenbank
 | PostgreSQL
-| Supabase Datenbank basiert auf PostgreSQL, modern und gut gepflegt und relativ simple Syntax
+| Supabase Datenbank basiert auf PostgreSQL, modern und gut gepflegt und relativ simple Syntax.
 | ADR-003
 
 | Deployment
 | Vercel
-| Deployment über Vercel, da es schnell, modern und gut kompatibel für unser Produkt ist
+| Deployment über Vercel, da es schnell, modern und gut kompatibel für unser Produkt ist.
 | ADR-004
 
 | Authentifizierung
 | Supabase Auth
-| Da Supabase schon als Backend eingesetzt wird, ist es sinnvoll auch die Authentifizierung über Supabase zu realisieren, da es schnell verfügbar ist und die Möglichkeit bietet, sich mit externen Konten einzuloggen
-| ADR-007
+| Da Supabase schon als Backend eingesetzt wird, ist es sinnvoll, auch die Authentifizierung über Supabase zu realisieren, da es schnell verfügbar ist und die Möglichkeit bietet, sich mit externen Konten einzuloggen.
+| ADR-008
 
 | Benachrichtungen
 | Push API, Notifications API
-| Ermöglicht das Senden von Notifications an den Nutzer (auch bei Umsetzung als PWA)
+| Ermöglicht das Senden von Notifications an den Nutzer (auch bei Umsetzung als PWA),
 | ADR-009
 
 |===
@@ -335,7 +335,7 @@ a|
 * (+) Datenbankbasis von Supabase
 * (+) Kostenlos
 * (+) sehr striktes Datenhandling
-* (-) Komplexer für skalierung
+* (-) Komplexer für Skalierung
 |===
 
 === ADR-004: Vercel Deployment
@@ -359,15 +359,15 @@ a|
 
 | Konsequenzen
 a|
-* (+) Einfaches Deployment durch angabe des zu deployenden Repos
+* (+) Einfaches Deployment durch Angabe des zu deployenden Repos
 * (+) Kompatibilität zu Supabase
-* (+) Kostenloses deployment
-* (-) Keinen support für Backend-APIs oder Background workers
-* (-) Limits bei Laufzeit und speicher
+* (+) Kostenloses Deployment
+* (-) Keinen Support für Background Workers
+* (-) Limits bei Laufzeit und Speicher
 |===
 
 
-=== ADR-005: WebApp als plattformungebundene Frontend-Technologie
+=== ADR-005: Web-App als plattformungebundene Frontend-Technologie
 
 [cols="1,3"]
 |===
@@ -381,7 +381,7 @@ a|
 | Zielgruppe erfordert mobile Nutzung unterwegs auf verschiedenen Betriebssystemen.
 
 | Entscheidung
-| Wir erstellen eine reine plattformungebundene WebApp.
+| Wir erstellen eine reine plattformungebundene Web-App.
 
 | Alternativen
 | Plattformgebundene Codebasen: Mehrere separate Codebasen für unterschiedliche Betriebssysteme.
@@ -431,7 +431,7 @@ a|
 | Habits müssen an Orten ohne Internetempfang verwaltet werden können.
 
 | Entscheidung
-| Die WebApp wird als PWA installierbar und offline-tauglich.
+| Die Web-App wird als PWA installierbar und offline-tauglich.
 
 | Alternativen
 | Reine Cloud-Speicherung: Daten rein in der Cloud speichern ohne Offline-Verfügbarkeit.
