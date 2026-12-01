@@ -3,7 +3,15 @@
 import { Suspense, use, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { DayOfWeek, Habit } from '@/app/lib/types';
+import {
+  DayOfWeek,
+  Habit,
+  HabitCategory,
+  TrackingMethod,
+  TRACKING_METHODS,
+  TRACKING_METHOD_LABELS,
+} from '@/app/lib/types';
+import { CATEGORY_COLOR } from '@/app/lib/categoryColors';
 import { BottomNav } from '@/app/components/BottomNav';
 
 const DAYS: DayOfWeek[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
@@ -12,9 +20,8 @@ const DAY_LABELS: Record<DayOfWeek, string> = {
   friday: 'Fri', saturday: 'Sat', sunday: 'Sun',
 };
 
-// placeholder, Kathegorien müssten noch durch die echten Werte ersetzt werden
-const CATEGORIES = ['health', 'fitness', 'learning', 'mindfulness'];
-const TRACKING_METHODS = ['checkbox', 'counter', 'timer'];
+// Echte Kategorien: die Schlüssel aus categoryColors.ts
+const CATEGORIES = Object.keys(CATEGORY_COLOR) as HabitCategory[];
 
 // Überschrift je nach gewählter Änderung
 const TITLES: Record<string, string> = {
@@ -36,7 +43,8 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
   const show = (f: string) => !field || field === f;
 
   const [habit, setHabit] = useState<Habit | null>(null);
-  const [tracking, setTracking] = useState(TRACKING_METHODS[0]); // nur UI-State
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(`/api/habits/${id}`)
@@ -44,10 +52,33 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
       .then(setHabit);
   }, [id]);
 
-  //Speichern funktioniert noch nicht, reine UI 
-  const save = () => {
-    console.log('Würde speichern:', { ...habit, tracking });
-    router.push(`/habits/${id}`);
+  // Speichert die Änderungen per PATCH im Backend
+  const save = async () => {
+    if (!habit) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const res = await fetch(`/api/habits/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: habit.title,
+          category: habit.category,
+          frequenz: habit.frequenz,
+          tracking_method: habit.tracking_method,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || 'Failed to save habit');
+      }
+      router.push(`/habits/${id}`);
+      router.refresh();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unknown error');
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (!habit) {
@@ -103,7 +134,7 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
               <label className="mb-1 block text-xs text-[var(--text-2)]">Category</label>
               <select
                 value={habit.category}
-                onChange={(e) => setHabit({ ...habit, category: e.target.value as Habit['category'] })}
+                onChange={(e) => setHabit({ ...habit, category: e.target.value as HabitCategory })}
                 className={`${inputClass} bg-[var(--app-bg)] capitalize`}
               >
                 {CATEGORIES.map((c) => (
@@ -141,29 +172,43 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
             </div>
           )}
 
-          {/* Tracking-Methode */}
+          {/* Tracking-Methode: gleiche Segment-Optik wie im Create-Formular */}
           {show('tracking') && (
             <div>
-              <label className="mb-1 block text-xs text-[var(--text-2)]">Tracking method</label>
-              <select
-                value={tracking}
-                onChange={(e) => setTracking(e.target.value)}
-                className={`${inputClass} bg-[var(--app-bg)] capitalize`}
-              >
-                {TRACKING_METHODS.map((t) => (
-                  <option key={t} value={t}>{t}</option>
+              <label className="mb-2 block text-xs text-[var(--text-2)]">Tracking method</label>
+              <div className="flex rounded-[10px] p-[3px]" style={{ background: 'rgba(0,0,0,0.06)' }}>
+                {TRACKING_METHODS.map((m: TrackingMethod) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setHabit({ ...habit, tracking_method: m })}
+                    className="flex-1 rounded-[8px] py-2 text-[13px] transition"
+                    style={
+                      habit.tracking_method === m
+                        ? { background: 'var(--app-bg)', color: '#35b8aa', fontWeight: 700, boxShadow: '0 2px 8px rgba(30,90,84,0.12)' }
+                        : { color: 'var(--text-2)', fontWeight: 500 }
+                    }
+                  >
+                    {TRACKING_METHOD_LABELS[m]}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
           )}
+
+          {saveError && <p className="text-sm text-[var(--danger)]">{saveError}</p>}
 
           <button
             type="button"
             onClick={save}
+            disabled={saving}
             className="w-full rounded-lg px-4 py-2.5 font-semibold text-white transition active:scale-[0.98]"
-            style={{ background: 'linear-gradient(135deg, #35b8aa, #1e8f84)' }}
+            style={{
+              background: 'linear-gradient(135deg, #35b8aa, #1e8f84)',
+              opacity: saving ? 0.7 : 1,
+            }}
           >
-            Save
+            {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
       </main>
