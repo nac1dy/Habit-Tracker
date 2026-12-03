@@ -1,5 +1,6 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { signIn, signUp, signOut, type AuthResult, type SignUpResult } from './authService';
 
 // Server Actions: the only entry point from the UI into the auth logic.
@@ -10,7 +11,7 @@ export async function loginAction(email: unknown, password: unknown): Promise<Au
   const input = parseCredentials(email, password);
   if (!input) return { ok: false, message: 'Please enter your email and password.' };
 
-  return signIn(input.email, input.password);
+  return signIn(input.email, input.password, await getClientIp());
 }
 
 export async function registerAction(email: unknown, password: unknown): Promise<SignUpResult> {
@@ -32,4 +33,13 @@ function parseCredentials(email: unknown, password: unknown) {
   if (!trimmedEmail || !password) return null;
 
   return { email: trimmedEmail, password };
+}
+
+// The first entry of the forwarded header is the client, the rest are proxies.
+// Vercel sets this header; locally it is often missing, then all requests share "unknown".
+async function getClientIp(): Promise<string> {
+  const requestHeaders = await headers();
+  const forwarded = requestHeaders.get('x-forwarded-for')?.split(',')[0]?.trim();
+
+  return forwarded || requestHeaders.get('x-real-ip') || 'unknown';
 }
