@@ -221,7 +221,7 @@ entity Vorlage {
 
 ' Kern-Beziehungen
 Nutzer "1" *-- "0..*" Habit : verwaltet >
-Habit "0..*" -- "0..1" Kategorie : ist zugeordnet >
+Habit "0..*" -- "0..*" Kategorie : ist zugeordnet >
 Habit "1" *-- "0..*" Eintrag : dokumentiert durch >
 Habit "1" *-- "0..*" Erinnerung : erinnert durch >
 Habit "1" *-- "0..*" Pause : pausiert durch >
@@ -299,8 +299,8 @@ Beschreibung der wichtigsten Beziehungen zwischen den Entitäten, sofern diese b
 
 | Habit
 | Kategorie
-| 0..* zu 0..1
-| Ein Habit kann optional einer Kategorie zugeordnet werden, um die fachliche Einordnung zu erleichtern.
+| 0..* zu 0..*
+| Ein Habit kann optional einer oder mehreren Kategorie(n) zugeordnet werden, um die fachliche Einordnung zu erleichtern.
 
 | Habit
 | Eintrag

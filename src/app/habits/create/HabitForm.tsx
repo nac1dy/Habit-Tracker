@@ -88,7 +88,7 @@ export function HabitForm({onClose , onCreated,}: { onClose: () => void; onCreat
     }
     setLoading(true);
     try { 
-      const res = await createHabit(title, categories[0], frequenz, tracking_method)
+      const res = await createHabit(title, categories, frequenz, tracking_method)
       if (!res.ok) throw new Error('Failed to create habit');
       await onCreated?.();
       onClose();

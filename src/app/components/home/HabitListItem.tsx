@@ -20,7 +20,7 @@ interface HabitListItemProps {
 }
 
 export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
-  const { habitid, title, category, streakDays, doneToday, tracking_method } = habit;
+  const { habitid, title, categories, streakDays, doneToday, tracking_method } = habit;
 
   return (
     <div
@@ -32,7 +32,7 @@ export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
       {/* Category color dot */}
       <span
         className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-        style={{ background: CATEGORY_COLOR[category] }}
+        style={{ background: CATEGORY_COLOR[categories[0]] ?? 'var(--border-mid)' }}
       />
 
       {/* Info area opens the habit details */}
@@ -46,7 +46,8 @@ export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
         </div>
         <div className="mt-0.5 text-xs capitalize text-[var(--text-2)]">
           {streakDays > 0 ? `${streakDays} days · ` : ''}
-          {category} · {TRACKING_METHOD_LABELS[tracking_method]}
+          {categories.length > 0 && `${categories.join(', ')} · `}
+          {TRACKING_METHOD_LABELS[tracking_method]}
         </div>
       </Link>
 

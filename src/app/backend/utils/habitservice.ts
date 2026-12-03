@@ -22,13 +22,13 @@ export async function deleteHabit(id:string): Promise<Response>{
     return response;
 }
 
-export async function createHabit(title:string, category:HabitCategory,frequenz:Record<DayOfWeek, boolean>, tracking_method: TrackingMethod){
+export async function createHabit(title:string, categories:HabitCategory[],frequenz:Record<DayOfWeek, boolean>, tracking_method: TrackingMethod){
     const res = await fetch('/api/habits', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // FEATURE ENTRY POINT: also send `color`, `icon`, `track_type`, all categories
         // once backend schema is extended.
-        body: JSON.stringify({ title, category, frequenz, tracking_method }),
+        body: JSON.stringify({ title, categories, frequenz, tracking_method }),
     });
     return res;
 }
@@ -42,13 +42,13 @@ export async function checkHabit(habitid:string, today:string, newDoneState:bool
       return res;
 }
 
-export async function editHabit(id: string,title:string, category:HabitCategory,frequenz:Record<DayOfWeek, boolean>, tracking_method: TrackingMethod ): Promise<Response>{
+export async function editHabit(id: string,title:string, categories:HabitCategory[]|undefined,frequenz:Record<DayOfWeek, boolean>, tracking_method: TrackingMethod ): Promise<Response>{
     const res = await fetch(`/api/habits/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: title,
-          category: category,
+          categories: categories,
           frequenz: frequenz,
           tracking_method: tracking_method,
         }),

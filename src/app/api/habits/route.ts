@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
-import { isTrackingMethod } from '@/app/lib/types';
+import { isTrackingMethod, isHabitCategoryList } from '@/app/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +28,7 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json(data, { status: 200 });
+    return NextResponse.json(data ?? [], { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to fetch habit' },
@@ -49,19 +49,19 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { title, category, frequenz, tracking_method } = body;
+    const { title, categories, frequenz, tracking_method } = body;
 
     // Validation
-    if (!title || !category || !frequenz) {
+    if (!title || !frequenz || !isHabitCategoryList(categories)) {
       return NextResponse.json(
-        { error: 'Missing required fields: title, category, frequenz' },
-        { status: 400 }
+        { error: 'Enter a title, frequency and at least one valid category' },
+        { status: 400 },
       );
     }
 
     if (!isTrackingMethod(tracking_method)) {
       return NextResponse.json(
-        { error: 'Invalid tracking_method. Expected yesno, count, or duration' },
+        { error: 'Invalid tracking_method. Expected yes/no, count, or duration' },
         { status: 400 }
       );
     }
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
       .insert([
         {
           title,
-          category,
+          categories,
           frequenz,
           created_at: new Date().toISOString(),
           tracking_method,

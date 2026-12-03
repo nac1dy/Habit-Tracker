@@ -31,7 +31,7 @@ import { checkHabit, createHabit, getCheckedHabits, getHabits, deleteHabit} from
 type HabitApiRow = {
   habitid: string;
   title: string;
-  category: HabitCategory;
+  categories: HabitCategory[];
   frequenz: Record<DayOfWeek, boolean>;
   tracking_method: TrackingMethod;
 };
@@ -75,7 +75,7 @@ export default function Home() {
         const mapped: HomeHabit[] = rows.map((row) => ({
           habitid: row.habitid,
           title: row.title,
-          category: row.category,
+          categories: row.categories,
           frequenz: row.frequenz,
           tracking_method: row.tracking_method,
           streakDays: MOCK_DEFAULT_STREAK,
