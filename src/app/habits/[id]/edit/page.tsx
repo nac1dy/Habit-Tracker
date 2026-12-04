@@ -27,7 +27,7 @@ const CATEGORIES = Object.keys(CATEGORY_COLOR) as HabitCategory[];
 // Überschrift je nach gewählter Änderung
 const TITLES: Record<string, string> = {
   name: 'Change name',
-  category: 'Change category',
+  category: 'Change categories',
   frequency: 'Change frequency',
   tracking: 'Change tracking method',
 };
@@ -46,11 +46,15 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
   const [habit, setHabit] = useState<Habit | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [editedCategories, setEditedCategories] = useState<HabitCategory[]>();
 
   useEffect(() => {
     fetch(`/api/habits/${id}`)
       .then((r) => r.json())
-      .then(setHabit);
+      .then((data) => {
+        setHabit(data);
+        setEditedCategories(undefined);   // leert temporäre Auswahl im Formular
+      });
   }, [id]);
 
   // Speichert die Änderungen per PATCH im Backend
@@ -60,7 +64,7 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
     setSaveError(null);
     try {
 
-      const res = await editHabit(id, habit.title, habit.category, habit.frequenz, habit.tracking_method)
+      const res = await editHabit(id, habit.title, editedCategories, habit.frequenz, habit.tracking_method)
       if (!res.ok) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error || 'Failed to save habit');
@@ -84,6 +88,8 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
       </div>
     );
   }
+
+  const categories = editedCategories ?? habit.categories;
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
@@ -123,18 +129,25 @@ function EditHabitForm({ params }: { params: Promise<{ id: string }> }) {
 
           {/* Kategorie */}
           {show('category') && (
-            <div>
-              <label className="mb-1 block text-xs text-[var(--text-2)]">Category</label>
-              <select
-                value={habit.category}
-                onChange={(e) => setHabit({ ...habit, category: e.target.value as HabitCategory })}
-                className={`${inputClass} bg-[var(--app-bg)] capitalize`}
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
+            <fieldset className="space-y-2">
+              <legend className="mb-1 text-xs text-[var(--text-2)]">Categories</legend>
+              {CATEGORIES.map((category) => (
+                <label key={category} className="flex items-center gap-2 capitalize">
+                  <input
+                    type="checkbox"
+                    checked={categories.includes(category)}
+                    onChange={(event) => {
+                      setEditedCategories(
+                        event.currentTarget.checked
+                          ? [...categories, category]
+                          : categories.filter((selected) => selected !== category),
+                      );
+                    }}
+                  />
+                  {category}
+                </label>
+              ))}
+            </fieldset>
           )}
 
           {/* Häufigkeit */}

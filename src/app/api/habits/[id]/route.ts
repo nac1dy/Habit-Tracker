@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
-import { isTrackingMethod } from '@/app/lib/types';
-
-const VALID_CATEGORIES = ['sport', 'health', 'mental', 'personal'];
+import { isTrackingMethod, isHabitCategoryList } from '@/app/lib/types';
 
 /**
  * GET /api/habits/:id
@@ -45,7 +43,7 @@ export async function GET(
 
 /**
  * PATCH /api/habits/:id
-//Updates title, category, frequenz and/or tracking_method of a habit of the logged in user
+//Updates title, categories, frequenz and/or tracking_method of a habit of the logged in user
  */
 export async function PATCH(
   request: NextRequest,
@@ -70,11 +68,15 @@ export async function PATCH(
       update.title = body.title.trim();
     }
 
-    if (body.category !== undefined) {
-      if (!VALID_CATEGORIES.includes(body.category)) {
-        return NextResponse.json({ error: 'Invalid category' }, { status: 400 });
+    if (body.categories !== undefined) {
+      if (!isHabitCategoryList(body.categories)) {
+        return NextResponse.json(
+          { error: 'Pick at least one valid category' }, 
+          { status: 400 }
+        );
       }
-      update.category = body.category;
+
+      update.categories = body.categories;
     }
 
     if (body.frequenz !== undefined) {

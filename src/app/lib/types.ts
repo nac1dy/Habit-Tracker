@@ -1,5 +1,13 @@
 // Defines valid habit categories
-export type HabitCategory = 'sport' | 'health' | 'mental' | 'personal';
+export const HABIT_CATEGORIES = ['sport', 'health', 'mental', 'personal'] as const;
+export type HabitCategory = (typeof HABIT_CATEGORIES)[number];
+
+export function isHabitCategoryList(value: unknown): value is HabitCategory[] {
+    return Array.isArray(value)
+    && value.length > 0
+    && new Set(value).size === value.length
+    && value.every((category) => HABIT_CATEGORIES.some((allowed) => allowed === category));
+}
 
 // Days of week for habit scheduling
 export type DayOfWeek = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
@@ -21,7 +29,7 @@ export function isTrackingMethod(value: unknown): value is TrackingMethod {
 export interface Habit {
     habitid: string; // UUID from Supabase
     title: string;
-    category: HabitCategory;
+    categories: HabitCategory[];
     frequenz: Record<DayOfWeek, boolean>;
     created_at: string; // ISO timestamp from Supabase
     tracking_method: TrackingMethod;
@@ -35,7 +43,7 @@ export interface Habit {
 export interface HomeHabit {
     habitid: string;
     title: string;
-    category: HabitCategory;
+    categories: HabitCategory[];
     frequenz: Record<DayOfWeek, boolean>;
     tracking_method: TrackingMethod;
     // streakDays + doneToday are NOT in the DB yet -> currently mock/local.
@@ -61,7 +69,7 @@ export interface MomentumData {
 export interface ManagedHabit {
     habitid: string;
     title: string;
-    category: HabitCategory;
+    categories: HabitCategory[];
     // Human-readable frequency, e.g. "Daily" or "3× week".
     // Derived from the habit's `frequenz` field (see /habits page).
     freqLabel: string;
