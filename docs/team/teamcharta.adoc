@@ -96,24 +96,27 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 === Definition of Ready (DoR)
 _Eine User Story ist bereit für die Entwicklung, wenn..._
 
-* [ ] Die Akzeptanzkriterien klar und vollständig beschrieben sind
-* [ ] Abhängigkeiten identifiziert und geklärt sind
-* [ ] Designs / Mockups vorhanden, falls relevant, sind
-* [ ] Die User Story von allen im Team verstanden wurde
-* [ ] Der Aufwand abgeschätzt wurde und Umfang nicht zu groß ist, um in einem Sprint umgesetzt zu werden
-* [ ] Die Story einen nachvollziehbaren Nutzen hat/ein sinnvolles Produktinkrement liefert
+* [ ] Die Akzeptanzkriterien klar und vollständig beschrieben sind.
+* [ ] Abhängigkeiten identifiziert und geklärt sind.
+* [ ] Designs / Mockups vorhanden, falls relevant, sind.
+* [ ] Die User Story von allen im Team verstanden wurde.
+* [ ] Der Aufwand abgeschätzt wurde und Umfang nicht zu groß ist, um in einem Sprint umgesetzt zu werden.
+* [ ] Die Story einen nachvollziehbaren Nutzen hat/ein sinnvolles Produktinkrement liefert.
 
 === Definition of Done (DoD)
 _Eine User Story gilt als fertig, wenn..._
 
-* [ ] Der Code implementiert und in den Hauptbranch (main) gemerged wurde
-* [ ] Alle Akzeptanzkriterien der User Story erfüllt sind
-// * [ ] Unit- und Integrationstests geschrieben wurden und grün sind (--> hinzufügen, sobald Tests hinzugefügt werden)
-* [ ] Die rechtlichen Anforderungen (DSGVO) eingehalten wurden (xref:../product/DSGVO_requirements.adoc[Rechtliche Anforderungen])
-* [ ] Die Qualitätsanforderungen eingehalten wurden (xref:../product/quality_requirements.adoc[Qualitätsanforderungen])
-* [ ] Der Code von mindestens einer weiteren Person (am besten zwei) reviewed wurde
-* [ ] Dokumentation erweitert und aktualisiert wurde, wenn nötig
-* [ ] Der Product Owner die Story abgenommen hat
+* [ ] Der Code implementiert und in den Hauptbranch (main) gemerged wurde.
+* [ ] Alle Akzeptanzkriterien der User Story erfüllt sind.
+* [ ] Die für die User Story erforderlichen Tests sind umgesetzt und bestanden.
+** [ ] Neue oder geänderte fachliche Regeln durch Unit-Tests abgedeckt sind. Diese berücksichtigen die relevanten Normal-, Fehler- und Grenzfälle.
+** [ ] Risiken, die erst im Zusammenspiel mehrerer Komponenten sichtbar werden, durch einen geeigneten Integrations- oder Systemtest abgedeckt sind.
+** [ ] Die vorhandenen Unit-Tests und die für diese Story erforderlichen weiteren Prüfungen vor dem Merge erfolgreich ausgeführt wurden. Im Pull Request steht, was geprüft wurde und mit welchem Ergebnis.
+* [ ] Die rechtlichen Anforderungen (DSGVO) eingehalten wurden (xref:../product/DSGVO_requirements.adoc[Rechtliche Anforderungen]).
+* [ ] Die Qualitätsanforderungen eingehalten wurden (xref:../product/quality_requirements.adoc[Qualitätsanforderungen]).
+* [ ] Produktcode und Testcode wurden nach den PR-Review-Regeln von mindestens einer weiteren Person geprüft wurden.
+* [ ] Die Dokumentation, wenn nötig, erweitert und aktualisiert wurde.
+* [ ] Der Product Owner die Story abgenommen hat.
 
 === Code & Versionierung
 
@@ -142,11 +145,12 @@ _Eine User Story gilt als fertig, wenn..._
 
 _Diese Vereinbarungen haben wir gemeinsam getroffen:_
 
-. jeder ist eingeladen (und gebeten), ehrlich miteinander zu kommunizieren
-. größere Entscheidungen werden gemeinsam getroffen, jede Meinung und Idee zählt
-. jeder hilft, soweit er kann
-. alle Aufgaben - egal in welchem Status - müssen bis zwei Tage vor dem nächsten Meeting hochgeladen werden, damit sich die Teamkollegen damit befassen können - Sonntag ist für das Review der erledigten Aufgaben vorgesehen
-. Abmeldungen bis Sonntag Abend
+. Jeder ist eingeladen (und gebeten), ehrlich miteinander zu kommunizieren
+. Hrößere Entscheidungen werden gemeinsam getroffen, jede Meinung und Idee zählt
+. Jeder hilft, soweit er kann
+. Alle Aufgaben - egal in welchem Status - müssen bis zwei Tage vor dem nächsten Meeting hochgeladen werden, damit sich die Teamkollegen damit befassen können.
+. Sonntag ist für das Review der erledigten Aufgaben vorgesehen
+. Abmeldungen vom Team-Meeting haben bis Sonntag Abend zu erfolgen.
 . Issues nicht in Kommentaren von Issues bearbeiten, sondern direkt in die Docs schreiben, damit keine doppelten Issues entstehen und bestehende eindeutig sind
 
 
