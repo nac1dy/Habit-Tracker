@@ -50,9 +50,19 @@ jobs:
 
             echo "::add-mask::$KEY"
 
+            ADMIN_KEY="$SECRET_KEY"
+
+            if [ -z "$ADMIN_KEY" ]; then
+                echo "Supabase Admin Key is not set. Please check your Supabase configuration."
+                exit 1
+            fi
+
+            echo "::add-mask::$ADMIN_KEY"
+
 
             echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" > .env.test
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY" >> .env.test
+            echo "SUPABASE_SECRET_KEY=$ADMIN_KEY" >> .env.test
 
         - name: Run Integration Tests
           run: npm run test:integration
