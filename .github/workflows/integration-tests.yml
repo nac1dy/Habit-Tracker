@@ -36,14 +36,19 @@ jobs:
             npx supabase status -o env > /tmp/supabase.env
             source /tmp/supabase.env
             
-            KEY="$(PUBLISHABLE_KEY:-${ANON_KEY:-})"
+            KEY="$PUBLISHABLE_KEY"
+
+            if [ -z "$KEY" ]; then
+                KEY="$ANON_KEY"
+            fi
+
 
             if [ -z "$API_URL" ] || [ -z "$KEY" ]; then
                 echo "Supabase API URL or Key is not set. Please check your Supabase configuration."
                 exit 1
             fi
 
-            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> .env.test
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" > .env.test
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY" >> .env.test
 
         - name: Run Integration Tests
