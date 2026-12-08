@@ -34,7 +34,7 @@ export default async function setup() {
     }
 
     const existingUser = user.users.find(
-        u => u.email === TEST_USER.email
+        u => u.email?.toLowerCase() === TEST_USER.email.toLowerCase()
     );
 
     if (!existingUser) {

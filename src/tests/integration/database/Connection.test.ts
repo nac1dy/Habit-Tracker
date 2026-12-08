@@ -20,7 +20,6 @@ describe("Supabase Connection", () => {
         });
     });
 
-
     it("should allow valid login credentials", async () => {
         const { data, error } = await supabase.auth.signInWithPassword({
             email: "AuthorizedUser@example.de",
