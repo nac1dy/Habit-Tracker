@@ -1,0 +1,54 @@
+name: Integration Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: src
+
+    steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+
+        - name: Set up Node.js
+          uses: actions/setup-node@v4
+          with:
+            node-version: 24
+
+        - name: Install Dependencies
+          run: npm ci
+
+        - name: Start Test Database
+          run: npx supabase start
+
+        - name: Reset Test Database
+          run: npx supabase db reset --local
+
+        - name: Configure Test Database
+          run: |
+            npx supabase status -o env > /tmp/supabase.env
+            source /tmp/supabase.env
+            
+            KEY="$(PUBLISHABLE_KEY:-${ANON_KEY:-})"
+
+            if [ -z "$API_URL" ] || [ -z "$KEY" ]; then
+                echo "Supabase API URL or Key is not set. Please check your Supabase configuration."
+                exit 1
+            fi
+
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> .env.test
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY" >> .env.test
+
+        - name: Run Integration Tests
+          run: npm run test:integration
+
+        - name: Stop Test Database
+          if: always()
+          run: npx supabase stop
