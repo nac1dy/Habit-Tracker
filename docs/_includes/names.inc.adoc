@@ -2,5 +2,4 @@
 
 :product-owner: Nathan Samuel Richter
 :tech-lead: Noel Miersch
-:scrum-master: Ahmad Ali Nabizada
 :developers: Ahmad Ali Nabizada, Rico Mauksch, Finjas Marc Anton, Lisa Mindergasov
