@@ -26,9 +26,6 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 | Product Owner
 | Nathan Richter
 
-| Scrum Master
-| Ali Nabizada
-
 | Tech Lead
 | Noel Miersch
 

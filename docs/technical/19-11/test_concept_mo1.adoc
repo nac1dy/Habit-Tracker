@@ -1,11 +1,9 @@
 include:../_includes/default-attributes.inc.adoc[]
 include:../_includes/names.inc.adoc[]
     
-= Testkonzept: {project-name}
+== Testkonzept: {project-name}
 {all-names}
 {localdatetime}
-
-NOTE: {to-be-implemented-se2-note}
 
 == Teststrategie
 
@@ -41,7 +39,12 @@ Annahmen
 |hoch
 |Der Authentifizierungsdienst kann eine bereits verwendete Adresse ablehnen, aber die App muss den Fehler verständlich anzeigen. Reguläre Tests prüfen die Meldung bei erneuter Registrierung mit derselben Adresse.
 
-|Die Darstellung kann je nach Browser leicht abweichen. Wir nehmen an, dass dadurch keine wichtige Funktion verloren geht.
+|Wenn die Darstellung je nach Browser leicht abweicht, kann die Bedienung erschwert werden, mit geringfügigen Einschränkungen für Nutzer.
+|Browserübergreifende Nutzung; Qualitätsmerkmal Kompatibilität
+|niedrig
+|niedrig
+|niedrig
+|Wir nehmen an, dass dadurch keine wichtige Funktion verloren geht.
 |===
 === Risiko <Name>
 Testbedingung:: ...

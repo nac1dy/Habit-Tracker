@@ -362,8 +362,6 @@ versioniert. So ist der Datenbankzustand jederzeit reproduzierbar._
 
 === Designmuster
 
-NOTE: {to-be-implemented-se2-note}
-
 [cols="1,2,2", options="header"]
 |===
 | Muster | Wo eingesetzt | Begründung
@@ -429,7 +427,3 @@ NOTE: {to-be-implemented-se2-note}
 | Versionierung
 | über URL-Präfix (z.B. `/habits/v1`); Version nur bei Breaking Changes erhöhen
 |===
-
-_Diagramme in diesem Dokument sollten den aktuellen Stand des Codes widerspiegeln.
-Bei größeren Refactorings oder neuen Komponenten ist dieses Dokument im selben
-Pull Request zu aktualisieren._
