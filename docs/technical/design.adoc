@@ -77,7 +77,7 @@ abhängen!
 
 ' source: https://github.com/plantuml-stdlib/C4-PlantUML
 ' C4 Model
-!include <c4/C4_Component.puml>
+!include <C4/C4_Component>
 
 LAYOUT_WITH_LEGEND()
 

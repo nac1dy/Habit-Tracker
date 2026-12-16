@@ -19,15 +19,11 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 | ID | Anforderung | Prüfkriterium
 
 | NFR-01
-| Das System muss beim initialen Laden zügig vollständig dargestellt werden, damit Nutzer ohne Wartezeit starten können.
-| Ladezeit < 2 Sekunden bei normaler Netzwerkverbindung.
+| {project-system-name} muss beim initialen Laden zügig vollständig dargestellt werden, damit Nutzer ohne Wartezeit starten können.
+| (Erstmalige) Ladezeit der Startseite der App (nach dem Login) muss unter 2 s liegen. Die Messung muss (dokumentiert werden und) mit gleichbleibendem Gerät, Browser und Netzwerkbedingungen erfolgen.
 
 | NFR-02
-| Das System muss bei mehreren gleichzeitigen Nutzern performant bleiben.
-| Antwortzeiten bleiben unter 1s.
-
-| NFR-03
-| Das Onboarding muss zügig abschließbar sein, damit Nutzer schnell loslegen können.
+| Das Onboarding muss in kurzer Zeit abschließbar sein, damit Nutzer schnell loslegen können.
 | Anmeldung, Onboarding-Fragen und das Anlegen des ersten Habits sind in unter 2 Minuten abschließbar.
 |===
 
@@ -37,28 +33,17 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 |===
 | ID | Anforderung | Prüfkriterium
 
-| NFR-04
-| Das System muss ohne Installation aus einem App Store nutzbar sein.
+| NFR-03
+| {project-system-name} muss ohne Installation aus einem App Store nutzbar sein.
 | Vollständige Nutzung ist allein über Aufruf einer URL im Browser möglich.
 
+| NFR-04
+| {project-system-name} muss auf Desktop, Tablet und mobilem Endgerät uneingeschränkt nutzbar sein.
+| Alle Hauptfunktionen sind ab einer Breite von 480px ohne Funktionsverlust nutzbar (Nachweis durch manuellen Test auf einem Testgerät mit einer Testbreite von 480px).
+
 | NFR-05
-| Das System muss auf Desktop, Tablet und mobilem Endgerät uneingeschränkt nutzbar sein.
-| Alle Hauptfunktionen sind ab einer Breite von 480px ohne Funktionsverlust nutzbar (manueller Test je Gerätekategorie).
-
-| NFR-06
-| Das System muss auf den jeweils aktuellen Versionen gängiger Browser (Chrome, Firefox, Safari, Edge) funktionieren.
-| Manuelle Tests auf den genannten Browsern bestehen. *Ausnahme:* Offline-Funktionalität (PWA) ist auf iOS Safari eingeschränkt (siehe architecture.adoc, Technische Risiken) und von dieser Anforderung ausgenommen.
-|===
-
-== Sprache
-
-[cols="1,3,2", options="header"]
-|===
-| ID | Anforderung | Prüfkriterium
-
-| NFR-07
-| Das System muss Nutzern erlauben, zwischen Deutsch und Englisch zu wählen.
-| Alle UI-Texte, Fehlermeldungen und Onboarding-Inhalte liegen in beiden Sprachen vor und sind umschaltbar, ohne dass Inhalte fehlen.
+| {project-system-name} muss auf den jeweils aktuellen Versionen gängiger Browser (Chrome, Firefox, Safari, Edge) funktionieren.
+| Manuelle Nutzungstests auf den genannten Browsern bestehen, die genutzten Browser und deren Versionen sind in einer Liste festgehalten.
 |===
 
 == Sicherheit & Authentifizierung
@@ -67,17 +52,17 @@ _Dieses Dokument konkretisiert die in link:product_concept.adoc[Produktkonzept] 
 |===
 | ID | Anforderung | Prüfkriterium
 
-| NFR-08
-| Das System muss den Zugriff auf personenbezogene Daten und Nutzerfunktionen durch eine Authentifizierung schützen.
+| NFR-06
+| {project-system-name} muss den Zugriff auf personenbezogene Daten und Nutzerfunktionen durch eine Authentifizierung schützen.
 | Geschützte Funktionen sind ohne erfolgreichen Login nicht erreichbar (manueller/automatisierter Test).
 
-| NFR-09
-| Das System muss Passwörter so speichern, dass sie bei unbefugtem Zugriff auf die Datenbank nicht im Klartext kompromittiert werden können.
-| Nachweis über Supabase Auth
+| NFR-07
+| {project-system-name} muss Passwörter so speichern, dass sie bei unbefugtem Zugriff auf die Datenbank nicht im Klartext kompromittiert werden können.
+| Überprüfung der Dokumentation des Provides (Supabase Auth). Außerdem wird im Anwendungscode geprüft, dass Passwörter weder in eigenen Tabellen gespeichert noch protokolliert werden.
 
-| NFR-10
-| Das System muss alle Datenübertragungen zwischen Client und Server vor Abhören und Manipulation schützen.
-| Unverschlüsselter Zugriff (HTTP) ist nicht möglich bzw. wird automatisch auf eine verschlüsselte Verbindung umgeleitet.
+| NFR-08
+| {project-system-name} muss alle Datenübertragungen zwischen Client und Server vor Abhören und Manipulation schützen.
+| Im ausegelieferten Stand laufen Login und API über HTTPS. Unverschlüsselter Zugriff (HTTP) ist nicht möglich bzw. wird automatisch auf eine verschlüsselte Verbindung umgeleitet.
 |===
 
 == Datenschutz
@@ -88,11 +73,11 @@ NOTE: Detaillierte rechtliche Anforderungen sind in link:DSGVO_requirements.adoc
 |===
 | ID | Anforderung | Prüfkriterium
 
-| NFR-11
-| Das System muss personenbezogene Daten DSGVO-konform verarbeiten und speichern.
-| Alle Punkte der Checkliste "Definition of Done" in DSGVO_requirements.adoc sind erfüllt.
+| NFR-09
+| {project-system-name} muss personenbezogene Daten DSGVO-konform verarbeiten und speichern.
+| Alle Punkte der Checkliste "Definition of Done" in link:DSGVO_requirements.adoc[DSGVO_requirements.adoc] sind erfüllt.
 
-| NFR-12
+| NFR-10
 | Nutzer müssen ihre eigenen Daten einsehen und löschen können.
 | Eine entsprechende Funktion ist im UI auffindbar und führt nachweislich zur Anzeige bzw. vollständigen Löschung der Daten.
 |===
@@ -103,42 +88,23 @@ NOTE: Detaillierte rechtliche Anforderungen sind in link:DSGVO_requirements.adoc
 |===
 | ID | Anforderung | Prüfkriterium
 
-| NFR-13
-| Das System muss während der vorgesehenen Betriebszeiten verlässlich erreichbar sein.
-| Verfügbarkeit ≥ 99 % (entspricht max. ~3,6 Tagen Ausfall pro Jahr), gemessen über Uptime-Monitoring (einsehbar beim Persistenz-Provider).
-
-| NFR-14
-| Das System darf bei einem Serverausfall nur einen begrenzten Datenverlust zulassen.
-| Maximaler Datenverlust (RPO) von 24 Stunden, sichergestellt durch regelmäßige Backups.
-|===
-
-== Wartbarkeit
-
-[cols="1,3,2", options="header"]
-|===
-| ID | Anforderung | Prüfkriterium
-
-| NFR-15
-| Das System muss so strukturiert sein, dass neue fachliche Funktionen mit überschaubarem Aufwand ergänzt werden können, ohne bestehende Funktionalität zu gefährden.
-| Neue Module lassen sich ergänzen, ohne bestehende Module zu verändern (siehe architecture.adoc, ADR-006); Einhaltung wird im Code-Review geprüft.
+| NFR-11
+| {prokect-system-name} zeigt den tatsächlichen Speicherstatus von Habits und Check-ins verständlich an.
+| Ein erfolgreich gespeichertes Habit und ein erfolgreich gespeicherter Check-in sind nach erneutem Laden im eigenen Konto sichtbar. Schlägt das Speichern fehl, zeigt die App eine verständliche Rückmeldung und stellt die Änderung nicht als gespeichert dar.
 |===
 
 == Checkliste
 
 Übersicht aller Anforderungen zum Abhaken, sobald das jeweilige Prüfkriterium erfüllt und verifiziert wurde.
 
-* [ ] NFR-01 — Ladezeit < 2 s bei normaler Netzwerkverbindung
-* [ ] NFR-02 — Antwortzeiten unter Schwellwert bei 50 gleichzeitigen Nutzern
-* [ ] NFR-03 — Onboarding in unter 2 Minuten abschließbar
-* [ ] NFR-04 — Nutzung ohne App-Store-Installation möglich
-* [ ] NFR-05 — Uneingeschränkt nutzbar auf Desktop, Tablet, Mobile
-* [ ] NFR-06 — Funktioniert auf aktuellen Versionen von Chrome, Firefox, Safari, Edge
-* [ ] NFR-07 — Vollständige UI in Deutsch und Englisch verfügbar
-* [ ] NFR-08 — Geschützte Funktionen nur nach Login erreichbar
-* [ ] NFR-09 — Passwörter ausschließlich gehasht gespeichert
-* [ ] NFR-10 — Keine unverschlüsselte Datenübertragung möglich
-* [ ] NFR-11 — DSGVO-Anforderungen (siehe DSGVO_requirements.adoc) erfüllt
-* [ ] NFR-12 — Einsicht und Löschung eigener Daten im UI verfügbar
-* [ ] NFR-13 — Verfügbarkeit ≥ 99 % nachgewiesen
-* [ ] NFR-14 — Backup-Strategie mit RPO ≤ 24 h umgesetzt
-* [ ] NFR-15 — Modulare Struktur im Code-Review bestätigt
+* [ ] *NFR-01:* Beim ersten Aufruf nach dem Login ist die Startseite in unter 2 Sekunden vollständig geladen. Messwert und Messbedingungen sind dokumentiert. Gerät, Browser und Netzwerkbedingungen bleiben bei Vergleichsmessungen gleich.
+* [ ] *NFR-02:* Anmeldung, Onboarding-Fragen und das Anlegen des ersten Habits sind zusammen in unter 2 Minuten abschließbar.
+* [ ] *NFR-03:* Die App lässt sich allein über ihre URL im Browser vollständig nutzen. Eine Installation aus einem App Store ist dafür nicht erforderlich.
+* [ ] *NFR-04:* Alle Hauptfunktionen lassen sich auf einem Testgerät bei einer Browserbreite von 480 px ohne Funktionsverlust nutzen. Das wurde manuell geprüft.
+* [ ] *NFR-05:* Die manuellen Nutzungstests sind in den zum Testzeitpunkt aktuellen Versionen von Chrome, Firefox, Safari und Edge bestanden. Browser und getestete Versionen sind dokumentiert.
+* [ ] *NFR-06:* Ein manueller oder automatisierter Test bestätigt, dass geschützte Funktionen und personenbezogene Daten ohne erfolgreichen Login nicht zugänglich sind.
+* [ ] *NFR-07:* Die Dokumentation von Supabase Auth bestätigt, dass Passwörter gehasht gespeichert werden. Die Prüfung des Anwendungscodes bestätigt, dass Passwörter weder in eigenen Tabellen gespeichert noch protokolliert werden.
+* [ ] *NFR-08:* Im ausgelieferten Stand laufen Login und API-Aufrufe über HTTPS. Ein HTTP-Aufruf wird abgewiesen oder automatisch auf HTTPS umgeleitet.
+* [ ] *NFR-09:* Alle Punkte der „Definition of Done“ in den link:DSGVO_requirements.adoc[DSGVO-Anforderungen] sind geprüft und erfüllt.
+* [ ] *NFR-10:* Die Funktionen für Einsicht und Löschung sind in der App auffindbar. Ein Test bestätigt, dass die eigenen Daten angezeigt und bei einer Löschung vollständig entfernt werden.
+* [ ] *NFR-11:* Ein gespeichertes Habit und ein gespeicherter Check-in sind nach dem Neuladen im eigenen Konto sichtbar. Schlägt das Speichern eines Habits oder Check-ins fehl, zeigt die App eine verständliche Meldung und stellt die Änderung nicht als gespeichert dar.

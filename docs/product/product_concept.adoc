@@ -11,13 +11,13 @@ Es ist aktuell so leicht wie noch nie, sich vom Trubel des Alltags ablenken zu l
 
 == Produktvision
 
-Habito ist der Helfer, wenn es darum geht, gesunde Gewohnheiten aufzubauen und schlechte abzubauen. Er unterstützt dich, ohne dich zu überfordern und reicht dir genau da die Hand, wo du stehst.
+{project-system-name} ist der Helfer, wenn es darum geht, gesunde Gewohnheiten aufzubauen und schlechte abzubauen. Er unterstützt dich, ohne dich zu überfordern und reicht dir genau da die Hand, wo du stehst.
 
 
 === Visions-Statement
 
 ____
-Für Studenten, die ihre Gewohnheiten verbessern wollen, ohne dafür viel Zeit oder Energie aufzuwenden, ist  Habito die perfekte Lösung. Ausgerüstet mit einer einfachen und modernen Benutzeroberfläche, detaillierten Statistiken und einem Pet, welches als Freund motivierend zur Seite steht, ermöglicht Habito es den Nutzern, ihre Ziele zu erreichen und ihre Gewohnheiten nachhaltig zu verändern.
+Für Studenten, die ihre Gewohnheiten verbessern wollen, ohne dafür viel Zeit oder Energie aufzuwenden, ist  {project-system-name} die perfekte Lösung. Ausgerüstet mit einer einfachen und modernen Benutzeroberfläche, detaillierten Statistiken und einem Pet, welches als Freund motivierend zur Seite steht, ermöglicht {project-system-name} es den Nutzern, ihre Ziele zu erreichen und ihre Gewohnheiten nachhaltig zu verändern.
 ____
 
 
@@ -55,7 +55,7 @@ Welche bestehenden Produkte oder Lösungen gibt es, die ähnliche Bedürfnisse a
 
 | HabitNow
 | Eine All-in-One-Software für Habit-Tracking und Todos zur optimalen Tagesplanung; bietet detaillierte und flexible Funktionen sowie Statistiken über Habits, um im Alltag möglichst alles im Blick zu haben
-| Habito ist bewusst auf Habits als Kernelement fokussiert, weswegen unsere App nicht nur übersichtlicher, sondern auch durch gezielte Funktionen die Bedürfnisse der Nutzer besser abdeckt und perfekt dafür geeignet ist, gute Gewohnheiten aufzubauen und schlechte abzubauen.
+| {project-system-name} ist bewusst auf Habits als Kernelement fokussiert, weswegen unsere App nicht nur übersichtlicher, sondern auch durch gezielte Funktionen die Bedürfnisse der Nutzer besser abdeckt und perfekt dafür geeignet ist, gute Gewohnheiten aufzubauen und schlechte abzubauen.
 
 | Habitica
 | Eine Habit-Tracking-App mit starkem Fokus auf Gamification; Nutzer können Avatare erstellen, Belohnungen festlegen und sich mit anderen in einer Community verbinden
@@ -158,22 +158,17 @@ Das link:../technical/architecture.adoc[Architektur]-Dokument referenziert diese
 |===
 | Qualitätsziel | Beschreibung | Messkriterium
 
-| Benutzbarkeit
-| Das Produkt ist ohne Einarbeitung nutzbar. Falls nötig oder vom Nutzer gewünscht, besteht die Möglichkeit eines Onboardings.
-| Neue Nutzer finden die Kernfunktion innerhalb von 2 Minuten ohne Hilfe. In der App kann der Nutzer bei Erstgebrauch und in einem Menü ein Tutorial durchlaufen werden. 
+| Einfacher Einstieg
+| Nach der Anmeldung finden Nutzer die Habit-Übersicht und können ein Habit anlegen und abhaken.
+| Neue Nutzer finden die Kernfunktionen innerhalb von 2 Minuten ohne Hilfe. In der App kann der Nutzer bei Erstgebrauch und in einem Menü ein Tutorial durchlaufen. 
 
-| Performance
-| Das Produkt reagiert schnell auf Nutzerinteraktionen.
-| Seitenladezeit unter 2 Sekunden bei normaler Netzwerkverbindung.
+| Zuverlässiges Tracking
+| {project-system-name} speichert Nutzerdaten zuverlässig und sessionübergreifend.
+| Gespeicherte Habits und Check-ins sind beim erneuten Öffnen des eigenen Kontos verfügbar. Fehlgeschlagene Änderungen werden verständlich angezeigt.
 
-| Verfügbarkeit
-| Das Produkt ist während der definierten Betriebszeiten zuverlässig erreichbar.
-| Verfügbarkeit ≥ 99 % während Betriebszeiten.
-
-| Sicherheit 
+| Schutz persönlicher Daten 
 | Nutzerdaten sind vor unbefugtem Zugriff geschützt. 
-| Authentifizierung erforderlich, DSGVO-konforme Speicherung.
-
+| Nutzer können nur (nach erfolgreicher Authentifizierung) auf die Daten ihres eigenen Kontos zugreifen. {project-system-name} verarbeitet personenbezogene Daten DSGVO-konform für festgelegte Zwecke und informiert darüber.
 |===
 
 === Einschränkungen
@@ -193,5 +188,9 @@ Das link:../technical/architecture.adoc[Architektur]-Dokument referenziert diese
 | Projektlaufzeit
 | Das Produkt muss innerhalb eines Semesters (ca. 4 Monate) lieferbar sein.
 | Zeitlich
+
+| Verfügbarkeit
+| Die Verfügbarkeit des Produkts (= Erreichbarkeit/Nutzbarkeit der Seite) hängt substanziell von der Verfügbarkeit des Hosting-Anbieters (in unserem Fall Vercel) ab.
+| Technisch
 
 |===

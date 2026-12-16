@@ -26,11 +26,7 @@ _Der Systemkontext zeigt das System als Ganzes in seiner Umgebung: welche extern
 @startuml
 ' source: https://github.com/plantuml-stdlib/C4-PlantUML
 ' C4 Model
-!include <c4/C4_Context.puml>
-
-' Images
-!include <office/Users/user.puml>
-!include <office/Users/mobile_user.puml>
+!include <C4/C4_Context>
 
 LAYOUT_WITH_LEGEND()
 
@@ -40,10 +36,6 @@ Person(user, "Nutzer", "Verwendet das System über Web oder Mobile")
 
 System(system, "Habito", "Kernfunktionalität des Systems")
 System_Ext(db, "Datenbank", "Persistente Datenhaltung des Systems")
-
-Rel(user,system,"Verwaltet/Erstellt Habits und Tracked seinen Fortschritt")
-Rel(system,db,"Speichert Habits, Nutzerdaten und Statistiken")
-Rel(db, system, "Gibt Nutzerdaten zurück")
 
 Rel(user, system, "Verwaltet/Erstellt Habits und Tracked seinen Fortschritt")
 Rel(system, db, "Speichert Habits, Nutzer und Statistiken")
@@ -81,7 +73,7 @@ NOTE: {ai-supported-note}
 [plantuml, "{diagramsdir}/container-context", svg]
 ....
 @startuml
-!include <c4/C4_Container.puml>
+!include <C4/C4_Container.puml>
 
 LAYOUT_TOP_DOWN()
 
@@ -115,7 +107,7 @@ SHOW_LEGEND()
 [plantuml, "{diagramsdir}/deployment-context", svg]
 ....
 @startuml
-!include <c4/C4_Deployment.puml>
+!include <C4/C4_Deployment.puml>
 
 LAYOUT_WITH_LEGEND()
 
@@ -504,7 +496,7 @@ a|
 | 23-11-2026
 
 | Kontext
-| Habito braucht isolierte Unit-Tests für die zentrale Geschäftslogik und Integrationstests für kritische Schnittstellen. Das Testframework soll zum Next.js- und TypeScript-Stack passen und sich lokal sowie in GitHub Actions ausführen lassen.
+| {project-system-name} braucht isolierte Unit-Tests für die zentrale Geschäftslogik und Integrationstests für kritische Schnittstellen. Das Testframework soll zum Next.js- und TypeScript-Stack passen und sich lokal sowie in GitHub Actions ausführen lassen.
 
 | Entscheidung
 | Wir verwenden Vitest als gemeinsames Framework für Unit- und Integrationstests.

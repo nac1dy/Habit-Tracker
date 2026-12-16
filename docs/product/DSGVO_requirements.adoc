@@ -30,7 +30,7 @@ include::../_includes/names.inc.adoc[]
 - Tracking von:
   * Alkoholverhalten
   * Suchtverhalten
-- → gilt als sensible Daten → strengere Regeln
+- → gelten als sensible Daten → strengere Regeln notwendig
 
 === Notizen (kritischer Bereich)
 - Können sensible Daten enthalten
