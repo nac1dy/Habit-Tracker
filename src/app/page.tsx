@@ -11,7 +11,8 @@ import { MomentumCard } from './components/home/MomentumCard';
 import { TodayHabitList } from './components/home/TodayHabitList';
 import { BottomNav } from './components/BottomNav';
 import { HabitForm } from './habits/create/HabitForm';
-import { checkHabit, createHabit, getCheckedHabits, getHabits, deleteHabit} from './backend/utils/habitservice'
+import { checkHabit, createHabit, getEntries, getHabits, deleteHabit} from './backend/utils/habitservice'
+import { getLocalDate, isDateString } from '@/app/lib/date'
 
 /**
  * Mainpage / Home.
@@ -37,9 +38,9 @@ type HabitApiRow = {
 };
 
 // Returns the current day of week as a DayOfWeek string.
-function getToday(): DayOfWeek {
+function getWeekDay(date: Date): DayOfWeek {
   const days: DayOfWeek[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-  return days[new Date().getDay()];
+  return days[date.getDay()];
 }
 
 export default function Home() {
@@ -51,6 +52,8 @@ export default function Home() {
 
   const fetchHabits = useCallback(async () => {
     try {
+        const time_now = new Date();
+        const date_today = getLocalDate(time_now);
         /*
         const res = await fetch('/api/habits');
         // 401 means the session has expired, so the user has to log in again
@@ -65,7 +68,7 @@ export default function Home() {
         if (res_check.status === 401) return router.replace('/login');
         if (!res_check.ok) throw new Error('Failed to fetch checked habits');
         */
-        const res_check = await getCheckedHabits(router);
+        const res_check = await getEntries(router, date_today);
         const checked = (await res_check.json()) as { habitid: string }[];
         const checkedIds = new Set(checked.map((c) => c.habitid));
 
@@ -82,12 +85,13 @@ export default function Home() {
           doneToday: checkedIds.has(row.habitid),
         }));
 
-        const today = getToday();
+        const today = getWeekDay(time_now);
         const todaysHabits = mapped.filter(
           (habit) => habit.frequenz[today],
         );
         // A new user has no habits yet and gets an empty list, never example data.
-        setHabits(todaysHabits);
+        // loaded_date(time_now) == current_day
+        setHabits(todaysHabits); 
     } catch {
       // Show the problem instead of example data, so nobody mistakes it for real habits.
       setError('Could not load your habits. Please try again later.');
@@ -114,7 +118,7 @@ export default function Home() {
       prev.map((h) => (h.habitid === habitid ? { ...h, doneToday: newDoneState } : h)),
     );
 
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const today = getLocalDate(); // YYYY-MM-DD
 
     try{ 
       const res = await checkHabit(habitid, today, newDoneState)
