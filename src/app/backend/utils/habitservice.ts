@@ -1,9 +1,9 @@
 "use client"
-import { HabitCategory,DayOfWeek, TrackingMethod } from '@/app/lib/types';
+import { HabitCategory, DayOfWeek, TrackingMethod } from '@/app/lib/types';
 
 
-export async function getCheckedHabits(router: any) : Promise<Response>{
-        const res_check = await fetch('/api/check'); // TODO refactor
+export async function getEntries(router: any, date: string) : Promise<Response>{
+        const res_check = await fetch(`/api/check?date=${date}`); 
         if (res_check.status === 401) return router.replace('/login');
         if (!res_check.ok) throw new Error('Failed to fetch checked habits');
         return res_check;
@@ -55,4 +55,8 @@ export async function editHabit(id: string,title:string, categories:HabitCategor
       });
       
       return res;
+}
+
+export async function uncheckHabit(){
+
 }

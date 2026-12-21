@@ -1,20 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
+import { getLocalDate, isDateString } from '@/app/lib/date'
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
+    const date = request.nextUrl.searchParams.get('date')
+
+    if(!isDateString(date)){
+      return NextResponse.json({ error: 'Date is not a string' }, { status: 400 });
+    }
+
     const { data, error } = await user.supabase
       .from('entry')
-      .select('*')
-      .eq('userid', user.userId)
-      .order('date', { ascending: false });
+      .select('habitid')
+      .eq('userid', user.userId )
+      .order('date', { ascending: false })  
+      .eq('date', date);
 
     if (error) {
       return NextResponse.json(
@@ -48,6 +56,9 @@ export async function POST(request: NextRequest) {
         { error: 'Missing required fields: habitID, date' },
         { status: 400 }
       );
+    }
+    if(!isDateString(date)){
+      return NextResponse.json({ error: 'Date is not a string' }, { status: 400 });
     }
 
     // An entry must never point to a habit of another user
