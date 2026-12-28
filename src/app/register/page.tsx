@@ -38,11 +38,14 @@ export default function RegisterPage() {
       return;
     }
 
-    // With "Confirm email" on there is no session yet, so the user stays here
+    // With "Confirm email" on there is no session yet, so the user stays here.
+    // The 10 minutes match the Email OTP Expiration in Supabase and the cleanup
+    // trigger that deletes unconfirmed accounts. Change all three together.
     if (result.needsEmailConfirmation) {
       setModal({
         title: 'Check your email',
-        message: 'We sent you a link to confirm your account. After confirming you can log in.',
+        message:
+          'We sent you a link to confirm your account. The link is valid for 10 minutes. After confirming you can log in.',
       });
       return;
     }
