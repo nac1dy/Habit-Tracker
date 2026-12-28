@@ -35,6 +35,7 @@ export interface Habit {
     tracking_method: TrackingMethod;
     streak?: Streak;    // only included when the request contains ?date=YYYY-MM-DD
     week?: Progress;    // progress since Monday, included together with streak
+    recent?: Progress;  // progress of the last 14 days, included together with streak
 }
 
 // --- Home view models -------------------------------------------------------

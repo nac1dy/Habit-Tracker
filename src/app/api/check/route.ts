@@ -4,6 +4,7 @@ import { getLocalDate, isDateString } from '@/app/lib/date'
 import { getCheckInDates } from '@/app/backend/utils/streakService';
 import { calculateStreak } from '@/app/lib/streak';
 import { calculateWeekProgress } from '@/app/lib/progress';
+import { calculateRecentProgress } from '@/app/lib/momentum';
 
 export const dynamic = 'force-dynamic';
 
@@ -97,8 +98,9 @@ export async function POST(request: NextRequest) {
     const checkInDates = datesByHabit.get(habitID) ?? [];
     const streak = calculateStreak(checkInDates, habit.frequenz, date);
     const week = calculateWeekProgress(checkInDates, habit.frequenz, habit.created_at, date);
+    const recent = calculateRecentProgress(checkInDates, habit.frequenz, habit.created_at, date);
 
-    return NextResponse.json({ success: true, streak, week }, { status: 200 });
+    return NextResponse.json({ success: true, streak, week, recent }, { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
