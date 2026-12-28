@@ -33,6 +33,7 @@ export interface Habit {
     frequenz: Record<DayOfWeek, boolean>;
     created_at: string; // ISO timestamp from Supabase
     tracking_method: TrackingMethod;
+    streak?: Streak;    // only included when the request contains ?date=YYYY-MM-DD
 }
 
 // --- Home view models -------------------------------------------------------

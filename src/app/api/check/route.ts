@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
 import { getLocalDate, isDateString } from '@/app/lib/date'
+import { getCheckInDates } from '@/app/backend/utils/streakService';
+import { calculateStreak } from '@/app/lib/streak';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,7 +66,7 @@ export async function POST(request: NextRequest) {
     // An entry must never point to a habit of another user
     const { data: habit, error: habitError } = await user.supabase
       .from('habit')
-      .select('habitid')
+      .select('habitid, frequenz')
       .eq('habitid', habitID)
       .eq('userid', user.userId)
       .maybeSingle();
@@ -88,7 +90,12 @@ export async function POST(request: NextRequest) {
         .match({ habitid: habitID, userid: user.userId, date })
         if(error) throw error;
     }
-    return NextResponse.json({ success: true }, { status: 200 });
+
+    // Return the new streak, so the frontend can update without reloading
+    const datesByHabit = await getCheckInDates(user.supabase, user.userId, habitID);
+    const streak = calculateStreak(datesByHabit.get(habitID) ?? [], habit.frequenz, date);
+
+    return NextResponse.json({ success: true, streak }, { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
