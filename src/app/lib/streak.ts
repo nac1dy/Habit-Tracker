@@ -46,3 +46,8 @@ const STREAK_MILESTONES = [7, 30, 90];
 export function isStreakMilestone(count: number): boolean {
     return STREAK_MILESTONES.includes(count);
 }
+
+/** Longest streak that is currently running. 0 if there is none. */
+export function getLongestStreak(streaks: Streak[]): number {
+    return Math.max(0, ...streaks.map((streak) => streak.count));
+}

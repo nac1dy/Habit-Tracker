@@ -1,4 +1,4 @@
-import { HomeStats, MomentumData, ManagedHabit } from './types';
+import { MomentumData, ManagedHabit } from './types';
 
 /**
  * MOCK DATA for the Mainpage.
@@ -12,12 +12,6 @@ import { HomeStats, MomentumData, ManagedHabit } from './types';
  * Each block below is an API INTEGRATION POINT: replace the mock with a real
  * fetch once the corresponding backend endpoint/field exists.
  */
-
-// API INTEGRATION POINT: summary stats -> later from a stats endpoint.
-export const MOCK_STATS: HomeStats = {
-  dayStreak: 12,
-  weekPercent: 87,
-};
 
 // API INTEGRATION POINT: momentum -> later computed from real check-in history.
 export const MOCK_MOMENTUM: MomentumData = {
