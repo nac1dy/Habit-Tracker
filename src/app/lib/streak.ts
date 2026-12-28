@@ -47,3 +47,10 @@ export function calculateStreak(
 
     return { count, status: count > 0 ? 'active' : 'broken' };
 }
+
+/** Short text for the UI. Empty if the habit was never checked in. */
+export function getStreakLabel({ count, status }: Streak): string {
+    if (status === 'none') return '';
+    if (status === 'broken') return 'Streak broken';
+    return `🔥 ${count} ${count === 1 ? 'day' : 'days'}`;
+}

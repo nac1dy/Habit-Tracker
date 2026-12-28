@@ -47,9 +47,7 @@ export interface HomeHabit {
     categories: HabitCategory[];
     frequenz: Record<DayOfWeek, boolean>;
     tracking_method: TrackingMethod;
-    // streakDays + doneToday are NOT in the DB yet -> currently mock/local.
-    // See API INTEGRATION POINT in app/lib/mockHome.ts.
-    streakDays: number;
+    streak: Streak;
     doneToday: boolean;
 }
 
