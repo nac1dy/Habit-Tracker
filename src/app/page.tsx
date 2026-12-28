@@ -1,10 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { HomeHabit, HabitCategory, DayOfWeek, TrackingMethod } from './lib/types';
-import { MOCK_DEFAULT_STREAK } from './lib/mockHome';
+import { HomeHabit, HabitCategory, DayOfWeek, Streak, TrackingMethod } from './lib/types';
 import { HomeHeader } from './components/home/HomeHeader';
 import { TodayStatsRow } from './components/home/TodayStatsRow';
 import { MomentumCard } from './components/home/MomentumCard';
@@ -13,6 +12,8 @@ import { BottomNav } from './components/BottomNav';
 import { HabitForm } from './habits/create/HabitForm';
 import { checkHabit, createHabit, getEntries, getHabits, deleteHabit} from './backend/utils/habitservice'
 import { getLocalDate, isDateString } from '@/app/lib/date'
+import { isStreakMilestone } from '@/app/lib/streak';
+import InfoModal from './components/InfoModal';
 
 /**
  * Mainpage / Home.
@@ -35,6 +36,7 @@ type HabitApiRow = {
   categories: HabitCategory[];
   frequenz: Record<DayOfWeek, boolean>;
   tracking_method: TrackingMethod;
+  streak: Streak;
 };
 
 // Returns the current day of week as a DayOfWeek string.
@@ -48,7 +50,9 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
+  const [milestone, setMilestone] = useState<{ title: string; count: number } | null>(null);
   const router = useRouter();
+  const loadedDate = useRef<string | null>(null); // day the shown habits belong to
 
   const fetchHabits = useCallback(async () => {
     try {
@@ -60,7 +64,7 @@ export default function Home() {
         if (res.status === 401) return router.replace('/login'); 
         if (!res.ok) throw new Error('Failed to fetch habits');
         */
-        const res =  await getHabits(router);
+        const res =  await getHabits(router, date_today);
         const rows = (await res.json()) as HabitApiRow[];
         //load checked habits
         /*
@@ -72,16 +76,14 @@ export default function Home() {
         const checked = (await res_check.json()) as { habitid: string }[];
         const checkedIds = new Set(checked.map((c) => c.habitid));
 
-        // Map DB rows to the home view model. streakDays/doneToday are not in
-        // the DB yet, so they start as placeholders.
-        // API INTEGRATION POINT: real streak/check-in status go here.
+        // Map DB rows to the home view model.
         const mapped: HomeHabit[] = rows.map((row) => ({
           habitid: row.habitid,
           title: row.title,
           categories: row.categories,
           frequenz: row.frequenz,
           tracking_method: row.tracking_method,
-          streakDays: MOCK_DEFAULT_STREAK,
+          streak: row.streak,
           doneToday: checkedIds.has(row.habitid),
         }));
 
@@ -92,6 +94,8 @@ export default function Home() {
         // A new user has no habits yet and gets an empty list, never example data.
         // loaded_date(time_now) == current_day
         setHabits(todaysHabits); 
+        setError(null);   // reset error message
+        loadedDate.current = date_today;
     } catch {
       // Show the problem instead of example data, so nobody mistakes it for real habits.
       setError('Could not load your habits. Please try again later.');
@@ -105,8 +109,22 @@ export default function Home() {
     fetchHabits();
   }, [fetchHabits]);
 
+  // After midnight other habits are due and streaks may be broken, so load again.
+  // The timer covers an open app, the event covers an app that was in the background.
+  useEffect(() => {
+    const reloadOnNewDay = () => {
+      if (loadedDate.current !== getLocalDate()) fetchHabits();
+    };
+
+    const timer = setInterval(reloadOnNewDay, 60_000);
+    document.addEventListener('visibilitychange', reloadOnNewDay);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', reloadOnNewDay);
+    };
+  }, [fetchHabits]);
+
   // Toggle a habit's "done today" state.
-  // FEATURE ENTRY POINT: currently local-only; later this POSTs a check-in.
   const toggleHabit = async (habitid: string) => {
 
     const habitToToggle = habits.find((h) => h.habitid === habitid);
@@ -128,6 +146,16 @@ export default function Home() {
         return;
       }
       if (!res.ok) throw new Error('Failed to update habit check');
+
+      const { streak } = (await res.json()) as { streak: Streak };
+      setHabits((prev) =>
+        prev.map((h) => (h.habitid === habitid ? { ...h, streak } : h)),
+      );
+
+      // Only checking a habit can reach a milestone, not undoing or reloading
+      if (newDoneState && isStreakMilestone(streak.count)) {
+        setMilestone({ title: habitToToggle.title, count: streak.count });
+      }
 
     } catch(err) {
       // If the API call fails, revert the local state change to keep UI consistent with backend.
@@ -201,6 +229,14 @@ export default function Home() {
             />
           </div>
         </div>
+      )}
+
+      {milestone && (
+        <InfoModal
+          title={`🎉 ${milestone.count}-day streak!`}
+          message={`Congratulations! You completed "${milestone.title}" ${milestone.count} times in a row.`}
+          onClose={() => setMilestone(null)}
+        />
       )}
 
       <BottomNav />

@@ -12,7 +12,7 @@ export default function InfoModal({ title, message, onClose }: InfoModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={onClose} />
       <div
-        className="relative w-full max-w-md bg-white border border-[var(--text)] p-6"
+        className="relative w-full max-w-md bg-[var(--app-bg)] border border-[var(--text)] p-6"
         style={{ borderRadius: 'var(--radius-lg)' }}
         role="dialog"
         aria-modal="true"

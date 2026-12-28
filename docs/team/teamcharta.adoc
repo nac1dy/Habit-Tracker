@@ -26,9 +26,6 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 | Product Owner
 | Nathan Richter
 
-| Scrum Master
-| Ali Nabizada
-
 | Tech Lead
 | Noel Miersch
 
@@ -96,12 +93,12 @@ Wir bauen eine Habit-Tracker-Software. Diese soll auf der einen Seite einfach zu
 === Definition of Ready (DoR)
 _Eine User Story ist bereit für die Entwicklung, wenn..._
 
-* [ ] Die Akzeptanzkriterien klar und vollständig beschrieben sind
-* [ ] Abhängigkeiten identifiziert und geklärt sind
-* [ ] Designs / Mockups vorhanden, falls relevant, sind
-* [ ] Die User Story von allen im Team verstanden wurde
-* [ ] Der Aufwand abgeschätzt wurde und Umfang nicht zu groß ist, um in einem Sprint umgesetzt zu werden
-* [ ] Die Story einen nachvollziehbaren Nutzen hat/ein sinnvolles Produktinkrement liefert
+* [ ] Die Akzeptanzkriterien klar und vollständig beschrieben sind.
+* [ ] Abhängigkeiten identifiziert und geklärt sind.
+* [ ] Designs / Mockups vorhanden, falls relevant, sind.
+* [ ] Die User Story von allen im Team verstanden wurde.
+* [ ] Der Aufwand abgeschätzt wurde und Umfang nicht zu groß ist, um in einem Sprint umgesetzt zu werden.
+* [ ] Die Story einen nachvollziehbaren Nutzen hat/ein sinnvolles Produktinkrement liefert.
 
 === Definition of Done (DoD)
 _Eine User Story gilt als fertig, wenn..._
@@ -145,11 +142,12 @@ include::../technical/test_concept.adoc[tag=dod-testing]
 
 _Diese Vereinbarungen haben wir gemeinsam getroffen:_
 
-. jeder ist eingeladen (und gebeten), ehrlich miteinander zu kommunizieren
-. größere Entscheidungen werden gemeinsam getroffen, jede Meinung und Idee zählt
-. jeder hilft, soweit er kann
-. alle Aufgaben - egal in welchem Status - müssen bis zwei Tage vor dem nächsten Meeting hochgeladen werden, damit sich die Teamkollegen damit befassen können - Sonntag ist für das Review der erledigten Aufgaben vorgesehen
-. Abmeldungen bis Sonntag Abend
+. Jeder ist eingeladen (und gebeten), ehrlich miteinander zu kommunizieren
+. Hrößere Entscheidungen werden gemeinsam getroffen, jede Meinung und Idee zählt
+. Jeder hilft, soweit er kann
+. Alle Aufgaben - egal in welchem Status - müssen bis zwei Tage vor dem nächsten Meeting hochgeladen werden, damit sich die Teamkollegen damit befassen können.
+. Sonntag ist für das Review der erledigten Aufgaben vorgesehen
+. Abmeldungen vom Team-Meeting haben bis Sonntag Abend zu erfolgen.
 . Issues nicht in Kommentaren von Issues bearbeiten, sondern direkt in die Docs schreiben, damit keine doppelten Issues entstehen und bestehende eindeutig sind
 
 

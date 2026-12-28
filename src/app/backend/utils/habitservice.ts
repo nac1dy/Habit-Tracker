@@ -9,8 +9,8 @@ export async function getEntries(router: any, date: string) : Promise<Response>{
         return res_check;
 }
 
-export async function getHabits(router: any) : Promise<Response>{
-        const res = await fetch('/api/habits');
+export async function getHabits(router: any, date: string) : Promise<Response>{
+        const res = await fetch(`/api/habits?date=${date}`);
         // 401 means the session has expired, so the user has to log in again
         if (res.status === 401) return router.replace('/login'); 
         if (!res.ok) throw new Error('Failed to fetch habits');

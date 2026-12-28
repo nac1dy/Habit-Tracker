@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
 import { isTrackingMethod, isHabitCategoryList } from '@/app/lib/types';
+import { isDateString } from '@/app/lib/date';
+import { getCheckInDates } from '@/app/backend/utils/streakService';
+import { calculateStreak } from '@/app/lib/streak';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,11 +11,17 @@ export const dynamic = 'force-dynamic';
  * GET /api/habits
  * Fetches all habits of the logged in user
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+    }
+
+    // Local date of the user. Without it the response contains no streak.
+    const date = request.nextUrl.searchParams.get('date');
+    if (date !== null && !isDateString(date)) {
+      return NextResponse.json({ error: 'Invalid date. Expected YYYY-MM-DD' }, { status: 400 });
     }
 
     const { data, error } = await user.supabase
@@ -28,7 +37,15 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json(data ?? [], { status: 200 });
+    if (!date) return NextResponse.json(data, { status: 200 });
+
+    const datesByHabit = await getCheckInDates(user.supabase, user.userId);
+    const habits = data.map((habit) => ({
+      ...habit,
+      streak: calculateStreak(datesByHabit.get(habit.habitid) ?? [], habit.frequenz, date),
+    }));
+
+    return NextResponse.json(habits, { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to fetch habit' },

@@ -33,6 +33,7 @@ export interface Habit {
     frequenz: Record<DayOfWeek, boolean>;
     created_at: string; // ISO timestamp from Supabase
     tracking_method: TrackingMethod;
+    streak?: Streak;    // only included when the request contains ?date=YYYY-MM-DD
 }
 
 // --- Home view models -------------------------------------------------------
@@ -46,9 +47,7 @@ export interface HomeHabit {
     categories: HabitCategory[];
     frequenz: Record<DayOfWeek, boolean>;
     tracking_method: TrackingMethod;
-    // streakDays + doneToday are NOT in the DB yet -> currently mock/local.
-    // See API INTEGRATION POINT in app/lib/mockHome.ts.
-    streakDays: number;
+    streak: Streak;
     doneToday: boolean;
 }
 
@@ -76,3 +75,11 @@ export interface ManagedHabit {
     tracking_method: TrackingMethod;
 }
 
+// --- STREAK ---
+// none = never checked in, active = streak is running, broken = a due day was missed
+export type StreakStatus = 'none' | 'active' | 'broken';
+
+export interface Streak {
+    count: number;
+    status: StreakStatus;
+}

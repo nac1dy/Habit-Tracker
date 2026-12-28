@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/backend/auth/currentUser';
 import { isTrackingMethod, isHabitCategoryList } from '@/app/lib/types';
+import { isDateString } from '@/app/lib/date';
+import { getCheckInDates } from '@/app/backend/utils/streakService';
+import { calculateStreak } from '@/app/lib/streak';
 
 /**
  * GET /api/habits/:id
@@ -18,6 +21,12 @@ export async function GET(
 
     const { id } = await params;
 
+    // Local date of the user. Without it the response contains no streak.
+    const date = request.nextUrl.searchParams.get('date');
+    if (date !== null && !isDateString(date)) {
+      return NextResponse.json({ error: 'Invalid date. Expected YYYY-MM-DD' }, { status: 400 });
+    }
+
     const { data, error } = await user.supabase
       .from('habit')
       .select('*')
@@ -32,7 +41,12 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(data, { status: 200 });
+    if (!date) return NextResponse.json(data, { status: 200 });
+
+    const datesByHabit = await getCheckInDates(user.supabase, user.userId, id);
+    const streak = calculateStreak(datesByHabit.get(id) ?? [], data.frequenz, date);
+
+    return NextResponse.json({ ...data, streak }, { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to fetch habit' },
