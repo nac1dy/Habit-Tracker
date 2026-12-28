@@ -23,11 +23,7 @@ import InfoModal from './components/InfoModal';
  * live in app/components/home/*. Data responsibilities kept here:
  *  - load real habits from /api/habits (error message if unavailable,
  *    back to /login if the session has expired)
- *  - track which habits are checked today (local only for now)
- *
- * Mock vs. real: the habit list is real (Supabase via /api/habits). Streaks,
- * stats and momentum are mock — see app/lib/mockHome.ts for the integration
- * points where real backend values plug in later.
+ *  - track which habits are checked today
  */
 
 // Shape returned by /api/habits (raw DB row). Mapped into HomeHabit for the UI.
@@ -183,7 +179,8 @@ export default function Home() {
 
         <TodayStatsRow stats={stats} />
 
-        <MomentumCard />
+        {/* The momentum score follows with story #184 */}
+        <MomentumCard today={stats?.today ?? null} momentumScore={null} />
 
         <TodayHabitList
           habits={todaysHabits}
