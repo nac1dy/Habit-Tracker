@@ -154,7 +154,7 @@ Motivationsverlust setzt typischerweise nach zwei bis drei Wochen ein.
 
 === Onboarding-Flow
 
-_Dies ist der Onboarding-Flow von "Habito". Wenn ein uneingeloggter Nutzer die App öffnet, wird er durch diesen Prozess geleitet, um sich einzuloggen oder zu registrieren._
+_Dies ist der Onboarding-Flow von "{project-system-name}". Wenn ein uneingeloggter Nutzer die App öffnet, wird er durch diesen Prozess geleitet, um sich einzuloggen oder zu registrieren._
 
 [plantuml, onboarding-flow, svg]
 ....

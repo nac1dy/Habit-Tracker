@@ -1,0 +1,223 @@
+include::../_includes/default-attributes.inc.adoc[]
+include::../_includes/names.inc.adoc[]
+
+= Release-Report: Entwurf, Qualität und Auslieferungsbereitschaft
+
+// Bitte fügen Sie hier die Informationen zu Ihrem Team, Projekt, Datum und Repository ein.
+Team:: C2
+Projektname:: {project-name}
+Datum:: {localdate}
+Repository-Link:: {project-repo-link}
+Release (Versions-Tag und Link zum GitHub Release)::
+Container-Image (Name mit Version in der GHCR)::
+
+====
+Dieser Report beschreibt auf maximal 7 Seiten, welche Entscheidungen Ihr Team in den Sprints 4–6 getroffen hat, welche Nachweise die Qualität Ihres Produkts stützen und welche Risiken bestehen bleiben. Er ist Teil der Gruppenbewertung.
+
+Der Report ist kein Tätigkeitsprotokoll und ersetzt nicht die Projektdokumentation. Testkonzept, ADRs, Runbook und Release Notes bleiben im Repo (`docs/` und GitHub Release). Der Report verweist darauf. Beschreiben Sie nicht nur, _was_ Sie gemacht haben, sondern vor allem, _warum_ und _woran_ man es erkennt.
+
+*Jede Aussage braucht einen Beleg im Repository:* einen Link auf Commit, Pull Request, Issue, Datei, Testklasse oder Pipeline-Lauf. Aussagen ohne Beleg werden nicht berücksichtigt. Ein längerer Report wird nicht besser bewertet.
+====
+
+== 1. Produkt und Release
+
+Beschreiben Sie knapp, was Ihr Release leistet. Leitfragen:
+
+* Welchen Nutzen bietet Ihr Produkt, und für wen?
+* Welche Funktionen haben Sie in SE2 umgesetzt, und warum gerade diese? Wie tragen sie zur Produktvision bei?
+* Was haben Sie bewusst nicht umgesetzt?
+
+[cols="1,3", options="header"]
+|===
+| Kriterium | Ihre Antwort
+
+| Nutzen und Zielgruppe
+|
+
+| In SE2 umgesetzte Funktionen und Begründung der Auswahl
+|
+
+| Bewusst nicht umgesetzt
+|
+
+| Runbook (link:../technical/runbook.adoc[Link])
+|
+|===
+
+== 2. Entwurf und Erweiterbarkeit
+
+Beschreiben Sie zwei wesentliche Entwurfsentscheidungen. Verweisen Sie auf die zugehörigen ADRs; tragen Sie hier nur die Kernaussagen ein. Leitfragen:
+
+* Welches Entwurfsproblem lag vor, und welche Gestaltungsaspekte waren betroffen?
+* Welche Alternativen haben Sie verglichen, und warum haben Sie sich für eine entschieden?
+* Welche Folgen hatte die Entscheidung tatsächlich, erwartete und unerwartete?
+
+[cols="1,2,2,2,2", options="header"]
+|===
+| Entscheidung
+| Problem und betroffene Gestaltungsaspekte
+| Verglichene Alternativen und Begründung
+| Eingetretene Folgen
+| Belege (ADR, Pull Request)
+
+|
+|
+|
+|
+|
+
+|
+|
+|
+|
+|
+|===
+
+Beurteilen Sie anschließend die Erweiterbarkeit Ihres Systems. Leitfragen:
+
+* Welche Änderungen und Erweiterungen erwarten Sie für die weitere Entwicklung des Produkts?
+* Wie gut ist Ihr System darauf vorbereitet, und woran machen Sie das fest?
+* Welche technischen Schulden haben Sie bewusst zurückgestellt, und warum?
+
+[cols="1,3", options="header"]
+|===
+| Kriterium | Ihre Antwort
+
+| Erwartete Änderungen und Erweiterungen
+|
+
+| Vorbereitung des Systems darauf (mit Belegen)
+|
+
+| Bewusst zurückgestellte technische Schulden
+|
+|===
+
+== 3. Qualität und Test
+
+Beschreiben Sie Ihre Testschwerpunkte und ihre Nachweise. Verweisen Sie auf Ihr Testkonzept; tragen Sie hier nur die zwei bis vier wichtigsten Produktrisiken ein. Leitfragen:
+
+* Auf welchen Funktionen lagen Ihre Testschwerpunkte, und warum?
+* Auf welcher Teststufe haben Sie welchen Nachweis erbracht?
+* Was sagen die Ergebnisse aus, und was nicht?
+
+[cols="2,2,2,2,2", options="header"]
+|===
+| Produktrisiko
+| Testschwerpunkt und Teststufe
+| Testfälle (Ableitung, z. B. Äquivalenzklassen und Grenzwerte)
+| Ergebnis und Aussagekraft
+| Belege (Testklasse oder Testfall)
+
+|
+|
+|
+|
+|
+
+|
+|
+|
+|
+|
+
+|
+|
+|
+|
+|
+|===
+
+Beschreiben Sie einen Befund, den Ihr Team vollständig bearbeitet hat.
+
+[cols="1,3", options="header"]
+|===
+| Schritt | Ihre Antwort mit Beleg
+
+| Befund und Fehlerwirkung (Issue)
+|
+
+| Ursache
+|
+
+| Korrektur oder begründete Zurückstellung (Pull Request)
+|
+
+| Fehlernachtest und Regressionstest
+|
+|===
+
+== 4. Auslieferungsbereitschaft
+
+Beschreiben Sie, wie Ihr Team eine vertrauenswürdige Version erzeugt und betreibt. Leitfragen:
+
+* Wie entsteht das Release reproduzierbar, ohne undokumentierte manuelle Schritte?
+* Was prüft Ihre Pipeline automatisch?
+* Wie erkennen Sie im Betrieb, dass das System funktioniert, und wie stellen Sie es nach einer Störung wieder her?
+
+[cols="1,3", options="header"]
+|===
+| Kriterium | Ihre Antwort mit Beleg
+
+| Reproduzierbarer Build und Container-Image
+|
+
+| CI/CD-Pipeline: automatische Prüfungen (Workflow-Datei, Lauf zum Release-Commit)
+|
+
+| Konfiguration und Secrets
+|
+
+| Health Check, Logging, Überwachung
+|
+
+| Störungs- und Wiederherstellungsübung
+|
+
+| Lizenzpflichten
+|
+|===
+
+== 5. Freigabe und verbleibende Risiken
+
+Beurteilen Sie, ob Ihr Wissen über die Funktionsfähigkeit des Systems ausreicht, um seine Freigabe in den Produktivbetrieb zu verantworten. Leitfragen:
+
+* Welche Nachweise sprechen für eine Freigabe?
+* Welche Risiken und bekannten Defekte bestehen weiter, und wie schwerwiegend sind sie?
+* Was müsste vor einem echten Produktivbetrieb noch geschehen?
+
+[cols="1,3", options="header"]
+|===
+| Kriterium | Ihre Antwort
+
+| Aussage zur Freigabe mit Begründung
+|
+
+| Verbleibende Risiken und bekannte Defekte
+|
+
+| Notwendige Schritte vor dem Produktivbetrieb
+|
+|===
+
+== 6. Rückblick
+
+Beschreiben Sie, was Ihr Team aus den Sprints 4–6 mitnimmt. Leitfragen:
+
+* Welche Entscheidung würden Sie heute anders treffen, und warum?
+* Welche Praktik aus SE2 hat Ihrem Team am meisten genützt?
+* Was hat sich an Ihrer Arbeitsweise gegenüber SE1 verändert?
+
+[cols="1,3", options="header"]
+|===
+| Kriterium | Ihre Antwort
+
+| Heute anders entschieden
+|
+
+| Nützlichste Praktik
+|
+
+| Veränderung gegenüber SE1
+|
+|===
