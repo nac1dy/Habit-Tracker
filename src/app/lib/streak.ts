@@ -1,19 +1,5 @@
 import { DayOfWeek, Streak } from "./types";
-
-const WEEKDAYS: DayOfWeek[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday',
-    'friday', 'saturday'];
-
-// Dates are plain calendar days (YYYY-MM-DD) and calculating in UTC keeps every day
-// exactly 24 hours long, so daylight saving time cannot skip or repeat a day.
-function getWeekday(date: string): DayOfWeek {
-    return WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
-}
-
-function getPreviousDay(date: string): string {
-    const day = new Date(`${date}T00:00:00Z`);
-    day.setUTCDate(day.getUTCDate() - 1);
-    return day.toISOString().slice(0, 10);  // YYYY-MM-DD
-}
+import { getPreviousDay, getWeekday } from './date';
 
 /**
  * Calculates the current streak of a habit.

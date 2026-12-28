@@ -34,6 +34,7 @@ export interface Habit {
     created_at: string; // ISO timestamp from Supabase
     tracking_method: TrackingMethod;
     streak?: Streak;    // only included when the request contains ?date=YYYY-MM-DD
+    week?: Progress;    // progress since Monday, included together with streak
 }
 
 // --- Home view models -------------------------------------------------------
@@ -82,4 +83,11 @@ export type StreakStatus = 'none' | 'active' | 'broken';
 export interface Streak {
     count: number;
     status: StreakStatus;
+}
+
+// --- Progress ---
+// How many check-ins were due in a period and how many of them are done
+export interface Progress {
+    due: number;
+    done: number;
 }
