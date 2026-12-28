@@ -54,3 +54,9 @@ export function getStreakLabel({ count, status }: Streak): string {
     if (status === 'broken') return 'Streak broken';
     return `🔥 ${count} ${count === 1 ? 'day' : 'days'}`;
 }
+
+const STREAK_MILESTONES = [7, 30, 90];
+
+export function isStreakMilestone(count: number): boolean {
+    return STREAK_MILESTONES.includes(count);
+}

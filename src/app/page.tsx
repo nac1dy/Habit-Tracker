@@ -12,6 +12,8 @@ import { BottomNav } from './components/BottomNav';
 import { HabitForm } from './habits/create/HabitForm';
 import { checkHabit, createHabit, getEntries, getHabits, deleteHabit} from './backend/utils/habitservice'
 import { getLocalDate, isDateString } from '@/app/lib/date'
+import { isStreakMilestone } from '@/app/lib/streak';
+import InfoModal from './components/InfoModal';
 
 /**
  * Mainpage / Home.
@@ -48,6 +50,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
+  const [milestone, setMilestone] = useState<{ title: string; count: number } | null>(null);
   const router = useRouter();
   const loadedDate = useRef<string | null>(null); // day the shown habits belong to
 
@@ -149,6 +152,11 @@ export default function Home() {
         prev.map((h) => (h.habitid === habitid ? { ...h, streak } : h)),
       );
 
+      // Only checking a habit can reach a milestone, not undoing or reloading
+      if (newDoneState && isStreakMilestone(streak.count)) {
+        setMilestone({ title: habitToToggle.title, count: streak.count });
+      }
+
     } catch(err) {
       // If the API call fails, revert the local state change to keep UI consistent with backend.
       console.error("Server Error:", err);
@@ -221,6 +229,14 @@ export default function Home() {
             />
           </div>
         </div>
+      )}
+
+      {milestone && (
+        <InfoModal
+          title={`🎉 ${milestone.count}-day streak!`}
+          message={`Congratulations! You completed "${milestone.title}" ${milestone.count} times in a row.`}
+          onClose={() => setMilestone(null)}
+        />
       )}
 
       <BottomNav />
