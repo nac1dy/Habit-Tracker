@@ -76,3 +76,11 @@ export interface ManagedHabit {
     tracking_method: TrackingMethod;
 }
 
+// --- STREAK ---
+// none = never checked in, active = streak is running, broken = a due day was missed
+export type StreakStatus = 'none' | 'active' | 'broken';
+
+export interface Streak {
+    count: number;
+    status: StreakStatus;
+}
