@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { HomeHabit, TRACKING_METHOD_LABELS } from '@/app/lib/types';
 import { CATEGORY_COLOR } from '@/app/lib/categoryColors';
+import { getStreakLabel } from '@/app/lib/streak';
 
 /**
  * HabitListItem — a single row in the "Today" list.
@@ -20,7 +21,8 @@ interface HabitListItemProps {
 }
 
 export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
-  const { habitid, title, category, streakDays, doneToday, tracking_method } = habit;
+  const { habitid, title, categories, streak, doneToday, tracking_method } = habit;
+  const streakLabel = getStreakLabel(streak);
 
   return (
     <div
@@ -32,7 +34,7 @@ export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
       {/* Category color dot */}
       <span
         className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-        style={{ background: CATEGORY_COLOR[category] }}
+        style={{ background: CATEGORY_COLOR[categories[0]] ?? 'var(--border-mid)' }}
       />
 
       {/* Info area opens the habit details */}
@@ -45,8 +47,9 @@ export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
           {title}
         </div>
         <div className="mt-0.5 text-xs capitalize text-[var(--text-2)]">
-          {streakDays > 0 ? `${streakDays} days · ` : ''}
-          {category} · {TRACKING_METHOD_LABELS[tracking_method]}
+          {streakLabel && `${streakLabel} · `}
+          {categories.length > 0 && `${categories.join(', ')} · `}
+          {TRACKING_METHOD_LABELS[tracking_method]}
         </div>
       </Link>
 

@@ -12,12 +12,42 @@ export type SignUpResult =
 
 export const MIN_PASSWORD_LENGTH = 8;
 
-export async function signIn(email: string, password: string): Promise<AuthResult> {
+const TOO_MANY_ATTEMPTS = 'Too many failed attempts. Please try again later.';
+
+// Login with a limit of 5 wrong passwords per email and IP in 15 minutes.
+// The counting happens in the database, see LOGIN_LIMIT.md.
+export async function signIn(email: string, password: string, ip: string): Promise<AuthResult> {
   const supabase = await createSupabaseServerClient();
+
+  // A blocked pair gets no further guess, not even with the right password
+  const { data: blocked, error: checkError } = await supabase.rpc('is_login_blocked', {
+    p_email: email,
+    p_ip: ip,
+  });
+  // Fail closed: if the check itself breaks, nobody may guess unlimited
+  if (checkError) return { ok: false, message: 'Something went wrong. Please try again.' };
+  if (blocked) return { ok: false, message: TOO_MANY_ATTEMPTS };
+
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
-  // On success the session cookies are already set by the server client
-  return error ? { ok: false, message: toUserMessage(error) } : { ok: true };
+  if (error) {
+    // Only a wrong password counts; an unconfirmed email had the right one
+    if (error.code === 'invalid_credentials') {
+      const { error: recordError } = await supabase.rpc('record_failed_login', {
+        p_email: email,
+        p_ip: ip,
+      });
+      if (recordError) console.error('Could not record failed login:', recordError.message);
+    }
+    return { ok: false, message: toUserMessage(error) };
+  }
+
+  // Logged in now, so the database only lets us clear our own attempts.
+  // The session cookies are already set by the server client.
+  const { error: clearError } = await supabase.rpc('clear_login_attempts', { p_ip: ip });
+  if (clearError) console.error('Could not clear login attempts:', clearError.message);
+
+  return { ok: true };
 }
 
 export async function signUp(email: string, password: string): Promise<SignUpResult> {

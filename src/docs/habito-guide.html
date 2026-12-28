@@ -1406,7 +1406,7 @@ app/meineseite/page.tsx
       method: <span class="str">'POST'</span>,
       headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
       <span class="cm">// FEATURE ENTRY POINT: auch color, icon, alle categories senden</span>
-      body: <span class="ty">JSON</span>.<span class="fn">stringify</span>({ title, category: categories[<span class="num">0</span>], frequenz }),
+      body: <span class="ty">JSON</span>.<span class="fn">stringify</span>({ title, categories, frequenz }),
     });
     <span class="kw">if</span> (!res.<span class="prop">ok</span>) <span class="kw">throw new</span> <span class="ty">Error</span>(<span class="str">'Failed to create habit'</span>);
 

@@ -169,7 +169,7 @@ export default function HabitDetail({ params }: DetailPageProps) {
         <div className={`${cardClass} p-5`} style={{ boxShadow: 'var(--shadow)' }}>
           <div className="mb-5">
             <p className="mb-1 text-xs text-[var(--text-2)]">Category</p>
-            <p className="text-base font-semibold capitalize text-[var(--text)]">{habit.category}</p>
+            <p className="text-base font-semibold capitalize text-[var(--text)]">{habit.categories.join(', ') || '-'}</p>
           </div>
 
           <div className="mb-5">
