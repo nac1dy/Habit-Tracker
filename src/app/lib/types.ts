@@ -52,6 +52,7 @@ export interface HomeHabit {
     streak: Streak;
     doneToday: boolean;
     week: Progress;
+    recent: Progress;
 }
 
 // Top-of-page summary stats (3 small cards).
@@ -59,6 +60,7 @@ export interface HomeStats {
     dayStreak: number;          // longest streak that is currently running
     today: Progress;
     weekPercent: number | null; // null if nothing was due yet
+    momentum: number | null;    // 0-100, null if there is nothing to evaluate yet
 }
 
 // Momentum block: a score plus today's vs. previous progress (0-100 widths).
