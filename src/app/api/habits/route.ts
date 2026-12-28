@@ -5,6 +5,7 @@ import { isDateString } from '@/app/lib/date';
 import { getCheckInDates } from '@/app/backend/utils/streakService';
 import { calculateStreak } from '@/app/lib/streak';
 import { calculateWeekProgress } from '@/app/lib/progress';
+import { calculateRecentProgress } from '@/app/lib/momentum';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,6 +48,7 @@ export async function GET(request: NextRequest) {
         ...habit,
         streak: calculateStreak(checkInDates, habit.frequenz, date),
         week: calculateWeekProgress(checkInDates, habit.frequenz, habit.created_at, date),
+        recent: calculateRecentProgress(checkInDates, habit.frequenz, habit.created_at, date),
       };
     });
 

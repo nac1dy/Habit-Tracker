@@ -14,6 +14,7 @@ import { checkHabit, getEntries, getHabits } from './backend/utils/habitservice'
 import { getLocalDate, getWeekday } from '@/app/lib/date'
 import { getLongestStreak, isStreakMilestone } from '@/app/lib/streak';
 import { calculateDayProgress, calculatePercent } from '@/app/lib/progress';
+import { calculateMomentum } from './lib/momentum';
 import InfoModal from './components/InfoModal';
 
 /**
@@ -35,6 +36,7 @@ type HabitApiRow = {
   tracking_method: TrackingMethod;
   streak: Streak;
   week: Progress;
+  recent: Progress;
 };
 
 export default function Home() {
@@ -77,6 +79,7 @@ export default function Home() {
           tracking_method: row.tracking_method,
           streak: row.streak,
           week: row.week,
+          recent: row.recent,
           doneToday: checkedIds.has(row.habitid),
         }));
 
@@ -135,9 +138,13 @@ export default function Home() {
       }
       if (!res.ok) throw new Error('Failed to update habit check');
 
-      const { streak, week } = (await res.json()) as { streak: Streak; week: Progress };
+      const { streak, week, recent } = (await res.json()) as { 
+        streak: Streak;
+        week: Progress;
+        recent: Progress;
+      };
       setHabits((prev) =>
-        prev.map((h) => (h.habitid === habitid ? { ...h, streak, week } : h)),
+        prev.map((h) => (h.habitid === habitid ? { ...h, streak, week, recent } : h)),
       );
 
       // Only checking a habit can reach a milestone, not undoing or reloading
@@ -161,6 +168,7 @@ export default function Home() {
     dayStreak: getLongestStreak(habits.map((habit) => habit.streak)),
     today: calculateDayProgress(habits, today),
     weekPercent: calculatePercent(habits.map((habit) => habit.week)),
+    momentum: calculateMomentum(habits),
   };
 
   return (
@@ -179,8 +187,7 @@ export default function Home() {
 
         <TodayStatsRow stats={stats} />
 
-        {/* The momentum score follows with story #184 */}
-        <MomentumCard today={stats?.today ?? null} momentumScore={null} />
+        <MomentumCard today={stats?.today ?? null} momentumScore={stats?.momentum ?? null} />
 
         <TodayHabitList
           habits={todaysHabits}
