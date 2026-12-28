@@ -1,40 +1,39 @@
+import { HomeStats } from '@/app/lib/types';
+
 /**
- * TodayStatsRow — three summary cards under the greeting. All placeholders.
+ * TodayStatsRow — three summary cards under the greeting.
+ * `stats` is null while the habits are loading or could not be loaded.
  */
-export function TodayStatsRow() {
+interface TodayStatsRowProps {
+  stats: HomeStats | null;
+}
+
+export function TodayStatsRow({ stats }: TodayStatsRowProps) {
+  const nothingDue = stats?.today.due === 0;
+
   return (
     <div className="my-3.5 flex gap-2">
-
-      {/*
-        FEATURE ENTRY POINT: Day streak
-        Show: 🔥 {dayStreak} — label "Day streak"
-        API: GET /api/habits/:id/streak  or  streak field on habit object
-      */}
-      <div
-        className="flex-1 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass)] p-3.5 backdrop-blur-[16px]"
-        style={{ boxShadow: 'var(--shadow)', minHeight: '64px' }}
+      <StatCard value={stats ? `🔥 ${stats.dayStreak}` : '–'} label="Day streak" />
+      <StatCard
+        value={stats && !nothingDue ? `${stats.today.done}/${stats.today.due}` : '–'}
+        label={nothingDue ? 'Nothing due' : 'Today done'}
       />
-
-      {/*
-        FEATURE ENTRY POINT: Today done
-        Show: {doneToday}/{totalToday} — label "Today done"
-        Wire to: local toggle state (doneToday counter) + later POST /api/check-ins
-      */}
-      <div
-        className="flex-1 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass)] p-3.5 backdrop-blur-[16px]"
-        style={{ boxShadow: 'var(--shadow)', minHeight: '64px' }}
+      <StatCard
+        value={stats && stats.weekPercent !== null ? `${stats.weekPercent}%` : '–'}
+        label="This week"
       />
+    </div>
+  );
+}
 
-      {/*
-        FEATURE ENTRY POINT: This week
-        Show: {weekPercent}% — label "This week"
-        API: GET /api/stats?period=week  →  { weekPercent: number }
-      */}
-      <div
-        className="flex-1 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass)] p-3.5 backdrop-blur-[16px]"
-        style={{ boxShadow: 'var(--shadow)', minHeight: '64px' }}
-      />
-
+function StatCard({ value, label }: { value: string; label: string }) {
+  return (
+    <div
+      className="flex-1 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass)] p-3.5 text-center backdrop-blur-[16px]"
+      style={{ boxShadow: 'var(--shadow)' }}
+    >
+      <p className="text-lg font-extrabold text-[var(--teal-900)]">{value}</p>
+      <p className="mt-0.5 text-xs text-[var(--text-2)]">{label}</p>
     </div>
   );
 }

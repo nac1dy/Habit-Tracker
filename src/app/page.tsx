@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { HomeHabit, HabitCategory, DayOfWeek, Streak, TrackingMethod } from './lib/types';
+import { HomeHabit, HomeStats, HabitCategory, DayOfWeek, Progress, Streak, TrackingMethod } from './lib/types';
 import { HomeHeader } from './components/home/HomeHeader';
 import { TodayStatsRow } from './components/home/TodayStatsRow';
 import { MomentumCard } from './components/home/MomentumCard';
 import { TodayHabitList } from './components/home/TodayHabitList';
 import { BottomNav } from './components/BottomNav';
 import { HabitForm } from './habits/create/HabitForm';
-import { checkHabit, createHabit, getEntries, getHabits, deleteHabit} from './backend/utils/habitservice'
-import { getLocalDate, isDateString } from '@/app/lib/date'
-import { isStreakMilestone } from '@/app/lib/streak';
+import { checkHabit, getEntries, getHabits } from './backend/utils/habitservice'
+import { getLocalDate, getWeekday } from '@/app/lib/date'
+import { getLongestStreak, isStreakMilestone } from '@/app/lib/streak';
+import { calculateDayProgress, calculatePercent } from '@/app/lib/progress';
 import InfoModal from './components/InfoModal';
 
 /**
@@ -22,11 +23,7 @@ import InfoModal from './components/InfoModal';
  * live in app/components/home/*. Data responsibilities kept here:
  *  - load real habits from /api/habits (error message if unavailable,
  *    back to /login if the session has expired)
- *  - track which habits are checked today (local only for now)
- *
- * Mock vs. real: the habit list is real (Supabase via /api/habits). Streaks,
- * stats and momentum are mock — see app/lib/mockHome.ts for the integration
- * points where real backend values plug in later.
+ *  - track which habits are checked today
  */
 
 // Shape returned by /api/habits (raw DB row). Mapped into HomeHabit for the UI.
@@ -37,13 +34,8 @@ type HabitApiRow = {
   frequenz: Record<DayOfWeek, boolean>;
   tracking_method: TrackingMethod;
   streak: Streak;
+  week: Progress;
 };
-
-// Returns the current day of week as a DayOfWeek string.
-function getWeekDay(date: Date): DayOfWeek {
-  const days: DayOfWeek[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-  return days[date.getDay()];
-}
 
 export default function Home() {
   const [habits, setHabits] = useState<HomeHabit[]>([]);
@@ -84,16 +76,12 @@ export default function Home() {
           frequenz: row.frequenz,
           tracking_method: row.tracking_method,
           streak: row.streak,
+          week: row.week,
           doneToday: checkedIds.has(row.habitid),
         }));
 
-        const today = getWeekDay(time_now);
-        const todaysHabits = mapped.filter(
-          (habit) => habit.frequenz[today],
-        );
-        // A new user has no habits yet and gets an empty list, never example data.
-        // loaded_date(time_now) == current_day
-        setHabits(todaysHabits); 
+        setHabits(mapped);
+
         setError(null);   // reset error message
         loadedDate.current = date_today;
     } catch {
@@ -147,9 +135,9 @@ export default function Home() {
       }
       if (!res.ok) throw new Error('Failed to update habit check');
 
-      const { streak } = (await res.json()) as { streak: Streak };
+      const { streak, week } = (await res.json()) as { streak: Streak; week: Progress };
       setHabits((prev) =>
-        prev.map((h) => (h.habitid === habitid ? { ...h, streak } : h)),
+        prev.map((h) => (h.habitid === habitid ? { ...h, streak, week } : h)),
       );
 
       // Only checking a habit can reach a milestone, not undoing or reloading
@@ -166,6 +154,15 @@ export default function Home() {
     }
   };
 
+  // The state holds all habits: the stats need every habit, the list only the ones due today.
+  const today = getLocalDate();
+  const todaysHabits = habits.filter((habit) => habit.frequenz[getWeekday(today)]);
+  const stats: HomeStats | null = loading || error ? null : {
+    dayStreak: getLongestStreak(habits.map((habit) => habit.streak)),
+    today: calculateDayProgress(habits, today),
+    weekPercent: calculatePercent(habits.map((habit) => habit.week)),
+  };
+
   return (
     // Full-width column; the content is constrained to a phone width and
     // centered, while the bottom nav background stretches edge to edge.
@@ -180,12 +177,13 @@ export default function Home() {
       {/* Scrollable content (phone-width, centered) */}
       <main className="mx-auto w-full max-w-md flex-1 px-4 pb-4 pt-4">
 
-        <TodayStatsRow />
+        <TodayStatsRow stats={stats} />
 
-        <MomentumCard />
+        {/* The momentum score follows with story #184 */}
+        <MomentumCard today={stats?.today ?? null} momentumScore={null} />
 
         <TodayHabitList
-          habits={habits}
+          habits={todaysHabits}
           loading={loading}
           error={error}
           onToggle={toggleHabit}

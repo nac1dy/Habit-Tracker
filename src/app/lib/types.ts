@@ -34,6 +34,7 @@ export interface Habit {
     created_at: string; // ISO timestamp from Supabase
     tracking_method: TrackingMethod;
     streak?: Streak;    // only included when the request contains ?date=YYYY-MM-DD
+    week?: Progress;    // progress since Monday, included together with streak
 }
 
 // --- Home view models -------------------------------------------------------
@@ -49,12 +50,14 @@ export interface HomeHabit {
     tracking_method: TrackingMethod;
     streak: Streak;
     doneToday: boolean;
+    week: Progress;
 }
 
 // Top-of-page summary stats (3 small cards).
 export interface HomeStats {
-    dayStreak: number;
-    weekPercent: number;
+    dayStreak: number;          // longest streak that is currently running
+    today: Progress;
+    weekPercent: number | null; // null if nothing was due yet
 }
 
 // Momentum block: a score plus today's vs. previous progress (0-100 widths).
@@ -82,4 +85,11 @@ export type StreakStatus = 'none' | 'active' | 'broken';
 export interface Streak {
     count: number;
     status: StreakStatus;
+}
+
+// --- Progress ---
+// How many check-ins were due in a period and how many of them are done
+export interface Progress {
+    due: number;
+    done: number;
 }

@@ -4,6 +4,7 @@ import { isTrackingMethod, isHabitCategoryList } from '@/app/lib/types';
 import { isDateString } from '@/app/lib/date';
 import { getCheckInDates } from '@/app/backend/utils/streakService';
 import { calculateStreak } from '@/app/lib/streak';
+import { calculateWeekProgress } from '@/app/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,10 +41,14 @@ export async function GET(request: NextRequest) {
     if (!date) return NextResponse.json(data, { status: 200 });
 
     const datesByHabit = await getCheckInDates(user.supabase, user.userId);
-    const habits = data.map((habit) => ({
-      ...habit,
-      streak: calculateStreak(datesByHabit.get(habit.habitid) ?? [], habit.frequenz, date),
-    }));
+    const habits = data.map((habit) => {
+    const checkInDates = datesByHabit.get(habit.habitid) ?? [];
+      return {
+        ...habit,
+        streak: calculateStreak(checkInDates, habit.frequenz, date),
+        week: calculateWeekProgress(checkInDates, habit.frequenz, habit.created_at, date),
+      };
+    });
 
     return NextResponse.json(habits, { status: 200 });
   } catch (error) {
