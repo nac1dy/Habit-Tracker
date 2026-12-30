@@ -5,6 +5,21 @@ import { HomeHabit, TRACKING_METHOD_LABELS } from '@/app/lib/types';
 import { CATEGORY_COLOR } from '@/app/lib/categoryColors';
 import { getStreakLabel } from '@/app/lib/streak';
 
+const DAYS = [
+  { key: 'monday', label: 'Mon' },
+  { key: 'tuesday', label: 'Tue' },
+  { key: 'wednesday', label: 'Wed' },
+  { key: 'thursday', label: 'Thu' },
+  { key: 'friday', label: 'Fri' },
+  { key: 'saturday', label: 'Sat' },
+  { key: 'sunday', label: 'Sun' },
+] as const;
+
+function getFrequencyLabel(frequency: HomeHabit['frequenz']): string {
+  if (DAYS.every(({ key }) => frequency[key])) return 'Daily';
+  return DAYS.filter(({ key }) => frequency[key]).map(({ label }) => label).join(', ') || 'No days selected';
+}
+
 /**
  * HabitListItem — a single row in the "Today" list.
  *
@@ -23,6 +38,7 @@ interface HabitListItemProps {
 export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
   const { habitid, title, categories, streak, doneToday, tracking_method } = habit;
   const streakLabel = getStreakLabel(streak);
+  const frequencyLabel = getFrequencyLabel(habit.frequenz);
 
   return (
     <div
@@ -49,6 +65,7 @@ export function HabitListItem({ habit, onToggle }: HabitListItemProps) {
         <div className="mt-0.5 text-xs capitalize text-[var(--text-2)]">
           {streakLabel && `${streakLabel} · `}
           {categories.length > 0 && `${categories.join(', ')} · `}
+          {frequencyLabel} ·{' '}
           {TRACKING_METHOD_LABELS[tracking_method]}
         </div>
       </Link>
