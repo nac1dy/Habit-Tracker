@@ -19,20 +19,22 @@ export function MomentumCard({ today, momentumScore, potentialScore }: MomentumC
       className="my-1 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass)] p-4"
       style={{ boxShadow: 'var(--shadow)' }}
     >
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold text-[var(--teal-900)]">Today&apos;s Habits</h2>
-        <span className="text-lg font-extrabold text-[var(--text)]">
-          {today && !nothingDue ? `${today.done}/${today.due}` : '–'}
-        </span>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-bold text-[var(--teal-900)]">Today&apos;s Habits</h2>
+          {today && (
+            <p className="text-sm text-[var(--text-2)]">
+              {nothingDue ? 'No habits due today. Enjoy your day!' : 'Keep the streak going!'}
+            </p>
+          )}
+        </div>
+        <p className="whitespace-nowrap text-[28px] font-extrabold leading-none text-[var(--teal-900)]">
+          {today && !nothingDue ? today.done : '–'}
+          {today && !nothingDue && (
+            <span className="text-base font-semibold text-[var(--text-2)]"> / {today.due}</span>
+          )}
+        </p>
       </div>
-
-      {nothingDue && (
-        <p className="mt-2 text-sm text-[var(--text-2)]">No habits due today. Enjoy your day!</p>
-      )}
-
-      {today && !nothingDue && (
-        <p className="mt-2 text-sm text-[var(--text-2)]">Keep the streak going!</p>
-      )}
 
       <div
         role="progressbar"
