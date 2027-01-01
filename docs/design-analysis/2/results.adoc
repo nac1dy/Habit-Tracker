@@ -49,3 +49,22 @@ Entwurfsfrage:
 | Datenstruktur für Filter in Homepage nötig
 | Datenstruktur für Übergabe der Filter in Request nötig
 |===
+
+
+== Entscheidung
+
+Gewählt wurde *Variante A*: Die Habits werden einmal geladen und im Frontend gefiltert und sortiert.
+
+Begründung:
+
+* Die Seite lädt beim Öffnen ohnehin alle Habits des Nutzers. Eine neue Anfrage pro Filteränderung würde dieselben Daten noch einmal übertragen.
+* Ein Nutzer hat nur wenige Habits. Filtern und Sortieren im Browser ist sofort fertig und braucht keine Netzwerkanfrage, die Ladegeschwindigkeit bleibt also unbeeinträchtigt.
+* Router und Datenbank bleiben unverändert, die Logik liegt an einer Stelle.
+
+Umsetzung:
+
+* Filter nach Tag auf der Startseite: `src/app/page.tsx` (#122)
+* Filter nach Kategorie und Sortierung auf der Habit-Seite: `src/app/lib/habitFilter.ts`, Tests in `src/tests/unit/lib/habitFilter.test.ts` (#152)
+* Die Backend-Aufgaben #153 und #154 entfallen dadurch.
+
+Sollte die Zahl der Habits pro Nutzer deutlich steigen, kann Variante B später ergänzt werden, ohne die Oberfläche zu ändern.
