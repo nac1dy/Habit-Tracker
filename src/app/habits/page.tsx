@@ -1,14 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { HabitCategory, DayOfWeek, HomeHabit, Progress, Streak, TrackingMethod } from '@/app/lib/types';
 import { BottomNav } from '@/app/components/BottomNav';
 import { SettingsMenu } from '@/app/components/SettingsMenu';
 import { HabitListItem } from '@/app/components/home/HabitListItem';
+import { CategoryFilter } from '@/app/components/habits/CategoryFilter';
+import { SortMenu } from '@/app/components/habits/SortMenu';
 import { HabitForm } from './create/HabitForm';
 import { checkHabit, getEntries, getHabits } from '@/app/backend/utils/habitservice';
 import { getLocalDate } from '@/app/lib/date';
+import { HabitSort, filterByCategories, sortHabits, toggleCategory } from '@/app/lib/habitFilter';
 
 type HabitApiRow = {
   habitid: string;
@@ -52,8 +55,18 @@ export default function HabitsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
+  const [selectedCategories, setSelectedCategories] = useState<HabitCategory[]>([]);
+  const [sort, setSort] = useState<HabitSort>('title-asc');
   const router = useRouter();
   const loadedDate = useRef<string | null>(null);
+
+  // Filtered on the client: all habits are loaded once anyway (variant A of the
+  // design analysis). A new habit shows up here as soon as it matches the filter.
+  const visibleHabits = useMemo(
+    () => sortHabits(filterByCategories(habits, selectedCategories), sort),
+    [habits, selectedCategories, sort],
+  );
+  const resetFilters = () => setSelectedCategories([]);
 
   const fetchHabits = useCallback(async () => {
     try {
@@ -149,14 +162,27 @@ export default function HabitsPage() {
       </div>
 
       <main className="mx-auto w-full max-w-md flex-1 px-4 pb-4 pt-4">
+        {!loading && !error && habits.length > 0 && (
+          <CategoryFilter
+            selected={selectedCategories}
+            onToggle={(category) => setSelectedCategories((current) => toggleCategory(current, category))}
+            onReset={resetFilters}
+          />
+        )}
+
         <section>
           <div className="mb-2.5 flex items-center justify-between">
-            <h2 className="text-base font-extrabold tracking-tight text-[var(--teal-900)]">All Habits</h2>
-            {!loading && !error && habits.length > 0 && (
-              <span className="rounded-full bg-[var(--teal-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--teal-700)]">
-                {habits.length}
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              <h2 className="text-base font-extrabold tracking-tight text-[var(--teal-900)]">
+                {selectedCategories.length === 0 ? 'All Habits' : 'Filtered Habits'}
+              </h2>
+              {!loading && !error && habits.length > 0 && (
+                <span className="rounded-full bg-[var(--teal-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--teal-700)]">
+                  {visibleHabits.length}
+                </span>
+              )}
+            </div>
+            {!loading && !error && habits.length > 0 && <SortMenu value={sort} onChange={setSort} />}
           </div>
 
           {loading ? (
@@ -177,8 +203,19 @@ export default function HabitsPage() {
               <p className="mb-1 text-[var(--text-2)]">No habits yet.</p>
               <p className="text-sm text-[var(--text-3)]">Create your first habit to get started.</p>
             </div>
+          ) : visibleHabits.length === 0 ? (
+            <div className="py-6 text-center">
+              <p className="mb-1 text-[var(--text-2)]">No habits match your filter.</p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-2 rounded-full border border-[var(--border-mid)] px-4 py-2 text-sm font-semibold text-[var(--teal-700)]"
+              >
+                Reset filters
+              </button>
+            </div>
           ) : (
-            habits.map((habit) => (
+            visibleHabits.map((habit) => (
               <HabitListItem key={habit.habitid} habit={habit} onToggle={toggleHabit} />
             ))
           )}

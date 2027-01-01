@@ -49,3 +49,14 @@ Entwurfsfrage:
 | Datenstruktur für Filter in Homepage nötig
 | Datenstruktur für Übergabe der Filter in Request nötig
 |===
+
+
+== Entscheidung
+
+Gewählt wurde *Variante A*: Die Habits werden einmal geladen und im Frontend gefiltert und sortiert.
+
+Begründung:
+
+- Die Seite lädt beim Öffnen ohnehin alle Habits des Nutzers. Eine neue Anfrage pro Filteränderung würde dieselben Daten noch einmal übertragen.
+- Ein Nutzer hat nur wenige Habits. Filtern und Sortieren im Browser ist sofort fertig und braucht keine Netzwerkanfrage, die Ladegeschwindigkeit bleibt also unbeeinträchtigt.
+- Router und Datenbank bleiben unverändert, die Logik liegt an einer Stelle.
