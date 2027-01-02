@@ -47,3 +47,22 @@ export function calculateMomentum(habits: { streak: Streak; recent: Progress }[]
 
   return Math.round(COMPLETION_WEIGHT * (done / due) + STREAK_WEIGHT * activeShare);
 }
+
+/** Highest score that can still be reached today, if every due habit gets checked. */
+export function calculatePotentialMomentum(
+  habits: { frequenz: Record<DayOfWeek, boolean>; doneToday: boolean; streak: Streak; recent: Progress }[],
+  today: string,
+): number | null {
+  return calculateMomentum(
+    habits.map((habit) => {
+      const isOpen = habit.frequenz[getWeekday(today)] && !habit.doneToday;
+      if (!isOpen) return habit;
+
+      // Values of the habit after today's check-in
+      return {
+        streak: { count: habit.streak.count + 1, status: 'active' },
+        recent: { due: habit.recent.due + 1, done: habit.recent.done + 1 },
+      };
+    }),
+  );
+}

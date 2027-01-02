@@ -14,7 +14,7 @@ import { checkHabit, getEntries, getHabits } from './backend/utils/habitservice'
 import { getLocalDate, getWeekday } from '@/app/lib/date'
 import { getLongestStreak, isStreakMilestone } from '@/app/lib/streak';
 import { calculateDayProgress, calculatePercent } from '@/app/lib/progress';
-import { calculateMomentum } from './lib/momentum';
+import { calculateMomentum, calculatePotentialMomentum } from './lib/momentum';
 import InfoModal from './components/InfoModal';
 
 /**
@@ -41,6 +41,7 @@ type HabitApiRow = {
 
 export default function Home() {
   const [habits, setHabits] = useState<HomeHabit[]>([]);
+  const [potentialMomentum, setPotentialMomentum] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
@@ -84,6 +85,9 @@ export default function Home() {
         }));
 
         setHabits(mapped);
+
+        // Checking habits does not change this value, so it is only calculated after loading
+        setPotentialMomentum(calculatePotentialMomentum(mapped, date_today));
 
         setError(null);   // reset error message
         loadedDate.current = date_today;
@@ -187,7 +191,11 @@ export default function Home() {
 
         <TodayStatsRow stats={stats} />
 
-        <MomentumCard today={stats?.today ?? null} momentumScore={stats?.momentum ?? null} />
+        <MomentumCard
+          today={stats?.today ?? null}
+          momentumScore={stats?.momentum ?? null}
+          potentialScore={stats ? potentialMomentum : null}
+        />
 
         <TodayHabitList
           habits={todaysHabits}
